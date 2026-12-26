@@ -370,16 +370,100 @@
       margin: 0;
     }
 
-    /* Main Workspace 2-Column Layout */
-    .workspace {
+    /* App Shell: Left Navigation Bar (PC) / Sticky Top Bar (Mobile) + Active View */
+    .app-shell {
       display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+      grid-template-columns: 260px minmax(0, 1fr);
       gap: var(--space-lg);
       align-items: start;
     }
 
-    /* Left Column: Budget + Transit Timeline */
-    .main-column {
+    .view-nav {
+      position: sticky;
+      top: var(--space-md);
+      background: var(--surface-container);
+      border-top: 2px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .view-nav-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-md);
+    }
+    .view-nav-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .view-nav-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-left: 3px solid transparent;
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-align: left;
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .view-nav-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .view-nav-btn.is-active {
+      background: var(--background);
+      border-left-color: var(--primary);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .view-nav-btn.is-active svg {
+      color: var(--primary);
+    }
+    .view-nav-main {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+    .view-nav-main svg {
+      flex-shrink: 0;
+    }
+    .view-nav-label {
+      line-height: 1.3;
+    }
+    .view-nav-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container-high);
+      padding: 2px 6px;
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .view-nav-btn.is-active .view-nav-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .workspace-content {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .view-panel {
       display: flex;
       flex-direction: column;
       gap: var(--space-lg);
@@ -795,12 +879,7 @@
       gap: var(--space-sm);
     }
 
-    /* Right Panel: Reservations + General Note + Packing Checklist */
-    .right-panel {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
+    /* Section Panels: Reservations + General Note + Packing Checklist */
     .panel-box {
       background: var(--surface-container);
       padding: var(--space-md);
@@ -905,7 +984,8 @@
     }
     .res-controls {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-columns: minmax(0, 260px) auto auto;
+      justify-content: start;
       gap: var(--space-xs);
       align-items: end;
       margin-top: var(--space-xs);
@@ -1002,7 +1082,8 @@
     }
     .pack-bottom {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-columns: minmax(0, 280px) auto auto;
+      justify-content: start;
       gap: var(--space-xs);
       align-items: end;
       padding-left: 44px;
@@ -1034,11 +1115,55 @@
 
     /* Responsive Breakpoints */
     @media (max-width: 1024px) {
-      .workspace {
-        grid-template-columns: minmax(0, 1fr);
-      }
       .budget-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+      .view-nav {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        border-top: 0;
+        border-bottom: var(--rule);
+        padding: 0;
+        box-shadow: var(--shadow-1);
+      }
+      .view-nav-kicker {
+        display: none;
+      }
+      .view-nav-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .view-nav-btn {
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 2px;
+        padding: var(--space-sm) var(--space-xs);
+        min-height: 52px;
+      }
+      .view-nav-btn.is-active {
+        border-left-color: transparent;
+        border-bottom-color: var(--primary);
+      }
+      .view-nav-main {
+        justify-content: center;
+        gap: 4px;
+      }
+      .workspace-content,
+      .day-block,
+      .segment-editor {
+        scroll-margin-top: 84px;
       }
     }
 
@@ -1046,6 +1171,21 @@
       .page-grid {
         padding: var(--space-sm);
         gap: var(--space-md);
+      }
+      .view-nav {
+        margin: 0 calc(var(--space-sm) * -1);
+      }
+      .view-nav-btn {
+        padding: var(--space-xs) 2px;
+        font-size: 0.6875rem;
+      }
+      .view-nav-main {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .view-nav-badge {
+        font-size: 0.6875rem;
+        padding: 1px 5px;
       }
       .budget-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -1067,9 +1207,11 @@
       .pack-bottom {
         padding-left: 0;
         grid-template-columns: minmax(0, 1fr) auto;
+        justify-content: stretch;
       }
       .res-controls {
         grid-template-columns: minmax(0, 1fr) auto;
+        justify-content: stretch;
       }
     }
 
@@ -1089,175 +1231,205 @@
      <div>
       <span class="mono-kicker">TRIP ITINERARY PLANNER · MULTI-PLAN · AUTO BUDGET</span>
       <h1 class="page-title">旅行 <strong>乗換案内＆旅程プランナー</strong></h1>
-      <p class="header-subtitle">時系列の縦タイムラインで発着時刻・区間・費用を接続し、上部のプラン切替と右側の予約管理・代替メモ・持ち物調達を一元管理します。</p>
+      <p class="header-subtitle">時系列の縦タイムラインで発着時刻・区間・費用を接続し、バーから旅程・持ち物チェックリスト・予約チェックを切り替えて一元管理します。</p>
      </div>
      <div class="header-utility">
       <span id="save-status" class="save-status" aria-live="polite"> <i data-lucide="check" width="14" height="14" aria-hidden="true"></i> 読込完了 </span> <button type="button" class="btn btn-secondary btn-sm" onclick="exportPlanText()"> <i data-lucide="download" width="14" height="14" aria-hidden="true"></i> 旅程エクスポート </button> <button type="button" id="reset-all-btn" class="btn btn-ghost btn-sm" onclick="handleResetAll(this)"> <i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i> 初期状態に戻す </button>
      </div>
     </div>
-    <!-- Top-only Plan Selector & Management Bar -->
-    <section class="plan-bar" aria-label="プラン選択および管理">
-     <div class="plan-bar-row">
-      <div id="plan-tabs" class="plan-tabs" role="tablist" aria-label="旅程プラン"></div>
-      <div class="plan-actions">
-       <button type="button" class="btn btn-primary btn-sm" onclick="togglePlanDrawer(&#39;create&#39;)"> <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i> 新規プラン作成 </button> <button type="button" class="btn btn-secondary btn-sm" onclick="togglePlanDrawer(&#39;copy&#39;)"> <i data-lucide="copy" width="14" height="14" aria-hidden="true"></i> 他プランへ予定コピー </button> <button type="button" id="delete-plan-btn" class="btn btn-danger-ghost btn-sm" onclick="handleDeleteActivePlan(this)"> <i data-lucide="trash-2" width="14" height="14" aria-hidden="true"></i> 選択中プラン削除 </button>
-      </div>
-     </div>
-     <!-- Inline Create Plan Drawer -->
-     <div id="drawer-create-plan" class="inline-drawer is-hidden">
-      <div class="field">
-       <label class="field-label" for="new-plan-name">新しいプラン名</label> <input type="text" id="new-plan-name" class="input" placeholder="例：ゆったり観光プラン">
-      </div>
-      <div class="field">
-       <label class="field-label" for="new-plan-base">初期コピー元（任意）</label> <select id="new-plan-base" class="select"></select>
-      </div>
-      <div class="editor-actions">
-       <button type="button" class="btn btn-primary btn-sm" onclick="createNewPlan()">作成する</button> <button type="button" class="btn btn-ghost btn-sm" onclick="togglePlanDrawer(&#39;none&#39;)">閉じる</button>
-      </div>
-      <p id="create-plan-msg" class="form-error is-hidden"></p>
-     </div>
-     <!-- Inline Copy Plan Drawer -->
-     <div id="drawer-copy-plan" class="inline-drawer is-hidden">
-      <div class="field">
-       <label class="field-label" for="copy-source-plan">コピー元プラン</label> <select id="copy-source-plan" class="select"></select>
-      </div>
-      <div class="field">
-       <label class="field-label" for="copy-target-plan">コピー先プラン</label> <select id="copy-target-plan" class="select"></select>
-      </div>
-      <div class="field">
-       <label class="field-label" for="copy-scope">対象日程</label> <select id="copy-scope" class="select"> <option value="all">全日程（Day 1〜Day 6）</option> <option value="1">Day 1 のみ</option> <option value="2">Day 2 のみ</option> <option value="3">Day 3 のみ</option> <option value="4">Day 4 のみ</option> <option value="5">Day 5 のみ</option> <option value="6">Day 6 のみ</option> </select>
-      </div>
-      <div class="field">
-       <label class="field-label" for="copy-mode">反映方法</label> <select id="copy-mode" class="select"> <option value="replace">対象日程を上書き</option> <option value="append">既存予定の末尾に追加</option> </select>
-      </div>
-      <div class="editor-actions">
-       <button type="button" class="btn btn-primary btn-sm" onclick="executeCopyPlan()">コピーを実行</button> <button type="button" class="btn btn-ghost btn-sm" onclick="togglePlanDrawer(&#39;none&#39;)">閉じる</button>
-      </div>
-      <p id="copy-plan-msg" class="form-error is-hidden"></p>
-     </div>
-    </section>
    </header>
-   <!-- Main Workspace: Left Timeline + Right Operations Panel -->
-   <main class="workspace">
-    <!-- Left Column -->
-    <section class="main-column" aria-label="乗換タイムラインと予算集計">
-     <!-- Automatic Budget Summary -->
-     <div class="budget-panel">
-      <div class="budget-header">
-       <h2 class="section-heading" id="active-plan-heading">メインプラン の費用内訳</h2>
-       <span class="mono-kicker" id="active-plan-count">区間数: 0</span>
-      </div>
-      <div class="budget-grid">
-       <div class="kpi-tile is-total">
-        <span class="kpi-label">合計金額（自動計算）</span> <span class="kpi-value" id="kpi-total">¥0</span>
-       </div>
-       <div class="kpi-tile">
-        <span class="kpi-label"><span class="swatch swatch-transit"></span>交通費</span> <span class="kpi-value" id="kpi-transit">¥0</span>
-       </div>
-       <div class="kpi-tile">
-        <span class="kpi-label"><span class="swatch swatch-lodging"></span>宿泊費</span> <span class="kpi-value" id="kpi-lodging">¥0</span>
-       </div>
-       <div class="kpi-tile">
-        <span class="kpi-label"><span class="swatch swatch-food"></span>食費・観光等</span> <span class="kpi-value" id="kpi-food-other">¥0</span>
-       </div>
-      </div>
-      <div class="cost-bar-wrap">
-       <div class="cost-bar" id="cost-bar" aria-label="費用構成比バー">
-        <div class="cost-seg cost-seg-transit" id="seg-bar-transit" style="width: 0%;"></div>
-        <div class="cost-seg cost-seg-lodging" id="seg-bar-lodging" style="width: 0%;"></div>
-        <div class="cost-seg cost-seg-food" id="seg-bar-food" style="width: 0%;"></div>
-        <div class="cost-seg cost-seg-other" id="seg-bar-other" style="width: 0%;"></div>
-       </div>
-      </div>
+   <div class="app-shell">
+    <!-- Section Navigation Bar (Left on PC / Sticky Top on Tablet & Mobile) -->
+    <nav class="view-nav" aria-label="表示セクション切替">
+     <span class="view-nav-kicker">MENU</span>
+     <div class="view-nav-list" role="tablist" aria-label="機能切替">
+      <button type="button" role="tab" id="nav-tab-itinerary" aria-controls="view-itinerary" aria-selected="true" class="view-nav-btn is-active" onclick="switchView('itinerary')">
+       <span class="view-nav-main">
+        <i data-lucide="route" width="18" height="18" aria-hidden="true"></i>
+        <span class="view-nav-label">旅程</span>
+       </span>
+       <span class="view-nav-badge" id="nav-badge-itinerary">0件</span>
+      </button>
+      <button type="button" role="tab" id="nav-tab-packing" aria-controls="view-packing" aria-selected="false" class="view-nav-btn" onclick="switchView('packing')">
+       <span class="view-nav-main">
+        <i data-lucide="list-checks" width="18" height="18" aria-hidden="true"></i>
+        <span class="view-nav-label">持ち物チェックリスト</span>
+       </span>
+       <span class="view-nav-badge" id="nav-badge-packing">0/0</span>
+      </button>
+      <button type="button" role="tab" id="nav-tab-reservations" aria-controls="view-reservations" aria-selected="false" class="view-nav-btn" onclick="switchView('reservations')">
+       <span class="view-nav-main">
+        <i data-lucide="calendar-check" width="18" height="18" aria-hidden="true"></i>
+        <span class="view-nav-label">予約チェック</span>
+       </span>
+       <span class="view-nav-badge" id="nav-badge-reservations">0/0</span>
+      </button>
      </div>
-     <!-- Day Jump Navigation -->
-     <div class="day-jump-bar">
-      <div class="day-jump-links">
-       <button type="button" class="day-pill" onclick="jumpToDay(1)">Day 1</button> <button type="button" class="day-pill" onclick="jumpToDay(2)">Day 2</button> <button type="button" class="day-pill" onclick="jumpToDay(3)">Day 3</button> <button type="button" class="day-pill" onclick="jumpToDay(4)">Day 4</button> <button type="button" class="day-pill" onclick="jumpToDay(5)">Day 5</button> <button type="button" class="day-pill" onclick="jumpToDay(6)">Day 6</button>
+    </nav>
+    <!-- Main Switchable Workspace -->
+    <main class="workspace-content" id="workspace-content">
+     <!-- View 1: Itinerary (Plans + Budget + Transit Timeline) -->
+     <section id="view-itinerary" class="view-panel" role="tabpanel" aria-labelledby="nav-tab-itinerary" aria-label="乗換タイムラインと予算集計">
+      <!-- Plan Selector & Management Bar -->
+      <section class="plan-bar" aria-label="プラン選択および管理">
+       <div class="plan-bar-row">
+        <div id="plan-tabs" class="plan-tabs" role="tablist" aria-label="旅程プラン"></div>
+        <div class="plan-actions">
+         <button type="button" class="btn btn-primary btn-sm" onclick="togglePlanDrawer(&#39;create&#39;)"> <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i> 新規プラン作成 </button> <button type="button" class="btn btn-secondary btn-sm" onclick="togglePlanDrawer(&#39;copy&#39;)"> <i data-lucide="copy" width="14" height="14" aria-hidden="true"></i> 他プランへ予定コピー </button> <button type="button" id="delete-plan-btn" class="btn btn-danger-ghost btn-sm" onclick="handleDeleteActivePlan(this)"> <i data-lucide="trash-2" width="14" height="14" aria-hidden="true"></i> 選択中プラン削除 </button>
+        </div>
+       </div>
+       <!-- Inline Create Plan Drawer -->
+       <div id="drawer-create-plan" class="inline-drawer is-hidden">
+        <div class="field">
+         <label class="field-label" for="new-plan-name">新しいプラン名</label> <input type="text" id="new-plan-name" class="input" placeholder="例：ゆったり観光プラン">
+        </div>
+        <div class="field">
+         <label class="field-label" for="new-plan-base">初期コピー元（任意）</label> <select id="new-plan-base" class="select"></select>
+        </div>
+        <div class="editor-actions">
+         <button type="button" class="btn btn-primary btn-sm" onclick="createNewPlan()">作成する</button> <button type="button" class="btn btn-ghost btn-sm" onclick="togglePlanDrawer(&#39;none&#39;)">閉じる</button>
+        </div>
+        <p id="create-plan-msg" class="form-error is-hidden"></p>
+       </div>
+       <!-- Inline Copy Plan Drawer -->
+       <div id="drawer-copy-plan" class="inline-drawer is-hidden">
+        <div class="field">
+         <label class="field-label" for="copy-source-plan">コピー元プラン</label> <select id="copy-source-plan" class="select"></select>
+        </div>
+        <div class="field">
+         <label class="field-label" for="copy-target-plan">コピー先プラン</label> <select id="copy-target-plan" class="select"></select>
+        </div>
+        <div class="field">
+         <label class="field-label" for="copy-scope">対象日程</label> <select id="copy-scope" class="select"> <option value="all">全日程（Day 1〜Day 6）</option> <option value="1">Day 1 のみ</option> <option value="2">Day 2 のみ</option> <option value="3">Day 3 のみ</option> <option value="4">Day 4 のみ</option> <option value="5">Day 5 のみ</option> <option value="6">Day 6 のみ</option> </select>
+        </div>
+        <div class="field">
+         <label class="field-label" for="copy-mode">反映方法</label> <select id="copy-mode" class="select"> <option value="replace">対象日程を上書き</option> <option value="append">既存予定の末尾に追加</option> </select>
+        </div>
+        <div class="editor-actions">
+         <button type="button" class="btn btn-primary btn-sm" onclick="executeCopyPlan()">コピーを実行</button> <button type="button" class="btn btn-ghost btn-sm" onclick="togglePlanDrawer(&#39;none&#39;)">閉じる</button>
+        </div>
+        <p id="copy-plan-msg" class="form-error is-hidden"></p>
+       </div>
+      </section>
+      <!-- Automatic Budget Summary -->
+      <div class="budget-panel">
+       <div class="budget-header">
+        <h2 class="section-heading" id="active-plan-heading">メインプラン の費用内訳</h2>
+        <span class="mono-kicker" id="active-plan-count">区間数: 0</span>
+       </div>
+       <div class="budget-grid">
+        <div class="kpi-tile is-total">
+         <span class="kpi-label">合計金額（自動計算）</span> <span class="kpi-value" id="kpi-total">¥0</span>
+        </div>
+        <div class="kpi-tile">
+         <span class="kpi-label"><span class="swatch swatch-transit"></span>交通費</span> <span class="kpi-value" id="kpi-transit">¥0</span>
+        </div>
+        <div class="kpi-tile">
+         <span class="kpi-label"><span class="swatch swatch-lodging"></span>宿泊費</span> <span class="kpi-value" id="kpi-lodging">¥0</span>
+        </div>
+        <div class="kpi-tile">
+         <span class="kpi-label"><span class="swatch swatch-food"></span>食費・観光等</span> <span class="kpi-value" id="kpi-food-other">¥0</span>
+        </div>
+       </div>
+       <div class="cost-bar-wrap">
+        <div class="cost-bar" id="cost-bar" aria-label="費用構成比バー">
+         <div class="cost-seg cost-seg-transit" id="seg-bar-transit" style="width: 0%;"></div>
+         <div class="cost-seg cost-seg-lodging" id="seg-bar-lodging" style="width: 0%;"></div>
+         <div class="cost-seg cost-seg-food" id="seg-bar-food" style="width: 0%;"></div>
+         <div class="cost-seg cost-seg-other" id="seg-bar-other" style="width: 0%;"></div>
+        </div>
+       </div>
       </div>
-      <button type="button" class="btn btn-primary btn-sm" onclick="openAddSegment(1, 0)"> <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i> 新しい予定を追加 </button>
-     </div>
-     <!-- Vertical Transit Timeline -->
-     <div id="timeline-container" class="timeline-days"></div>
-    </section>
-    <!-- Right Column: Reservations / Contingency Memo + Packing Checklist -->
-    <aside class="right-panel" aria-label="予約管理・予備メモと持ち物チェックリスト">
-     <!-- Module 1: Reservation Schedule & Contingency Memo -->
-     <section class="panel-box" aria-labelledby="res-heading">
-      <div class="panel-head">
-       <div class="panel-head-left">
-        <h2 class="section-heading" id="res-heading">予約スケジュール・予備メモ</h2>
-        <span class="progress-mono" id="res-progress">要手配完了 0 / 0 件</span>
+      <!-- Day Jump Navigation -->
+      <div class="day-jump-bar">
+       <div class="day-jump-links">
+        <button type="button" class="day-pill" onclick="jumpToDay(1)">Day 1</button> <button type="button" class="day-pill" onclick="jumpToDay(2)">Day 2</button> <button type="button" class="day-pill" onclick="jumpToDay(3)">Day 3</button> <button type="button" class="day-pill" onclick="jumpToDay(4)">Day 4</button> <button type="button" class="day-pill" onclick="jumpToDay(5)">Day 5</button> <button type="button" class="day-pill" onclick="jumpToDay(6)">Day 6</button>
        </div>
-       <button type="button" class="btn btn-secondary btn-sm" onclick="toggleResForm()"> <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i> 予約を追加 </button>
+       <button type="button" class="btn btn-primary btn-sm" onclick="openAddSegment(1, 0)"> <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i> 新しい予定を追加 </button>
       </div>
-      <!-- Add/Edit Reservation Form -->
-      <div id="res-form" class="inline-drawer is-hidden">
-       <input type="hidden" id="res-edit-id" value="">
-       <div class="field">
-        <label class="field-label" for="res-title-input">予約項目名</label> <input type="text" id="res-title-input" class="input" placeholder="例：新幹線・ホテル予約">
-       </div>
-       <div class="field">
-        <label class="field-label" for="res-deadline-input">予約開始日・締切</label> <input type="text" id="res-deadline-input" class="input" placeholder="例：乗車1ヶ月前 10:00〜">
-       </div>
-       <div class="field">
-        <label class="field-label" for="res-priority-input">優先度</label> <select id="res-priority-input" class="select"> <option value="urgent">最優先・今すぐ</option> <option value="soon">早めに</option> <option value="month">1ヶ月前</option> <option value="local">現地・不要</option> </select>
-       </div>
-       <div class="field">
-        <label class="field-label" for="res-status-input">予約状況</label> <select id="res-status-input" class="select"> <option value="未予約">未予約</option> <option value="検討中">検討中</option> <option value="予約待機">予約待機</option> <option value="予約済">予約済</option> <option value="決済済">決済済</option> <option value="予約不要">予約不要</option> </select>
-       </div>
-       <div class="field" style="grid-column: 1 / -1;">
-        <label class="field-label" for="res-note-input">代替ルート・注意点メモ</label> <textarea id="res-note-input" class="textarea" placeholder="遅延時の代替ルートやキャンセル規定など"></textarea>
-       </div>
-       <div class="editor-actions" style="grid-column: 1 / -1;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="saveResForm()">保存する</button> <button type="button" class="btn btn-ghost btn-sm" onclick="closeResForm()">キャンセル</button>
-       </div>
-       <p id="res-form-msg" class="form-error is-hidden"></p>
-      </div>
-      <!-- Editable Contingency / General Memo -->
-      <div class="weather-box">
-       <h3 class="weather-title"><i data-lucide="file-text" width="16" height="16" aria-hidden="true"></i> 悪天候・遅延時の代替ルール・全体メモ</h3>
-       <textarea id="trip-note-input" class="textarea" placeholder="悪天候・遅延・運休時の代替案やキャンセル方針などを自由に記入できます（自動保存）" oninput="updateTripNote(this.value)"></textarea>
-      </div>
-      <!-- Reservation Checklist -->
-      <div id="res-list" class="res-list"></div>
+      <!-- Vertical Transit Timeline -->
+      <div id="timeline-container" class="timeline-days"></div>
      </section>
-     <!-- Module 2: Packing Checklist with Procurement Datetime -->
-     <section class="panel-box" aria-labelledby="pack-heading">
-      <div class="panel-head">
-       <div class="panel-head-left">
-        <h2 class="section-heading" id="pack-heading">持ち物チェックリスト</h2>
-        <span class="progress-mono" id="pack-progress">準備完了 0 / 0 件</span>
+     <!-- View 2: Packing Checklist with Procurement Datetime -->
+     <section id="view-packing" class="view-panel is-hidden" role="tabpanel" aria-labelledby="nav-tab-packing">
+      <section class="panel-box" aria-labelledby="pack-heading">
+       <div class="panel-head">
+        <div class="panel-head-left">
+         <h2 class="section-heading" id="pack-heading">持ち物チェックリスト</h2>
+         <span class="progress-mono" id="pack-progress">準備完了 0 / 0 件</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="togglePackForm()"> <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i> 持ち物を追加 </button>
        </div>
-       <button type="button" class="btn btn-secondary btn-sm" onclick="togglePackForm()"> <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i> 持ち物を追加 </button>
-      </div>
-      <!-- Add/Edit Packing Item Form -->
-      <div id="pack-form" class="inline-drawer is-hidden">
-       <input type="hidden" id="pack-edit-id" value="">
-       <div class="field">
-        <label class="field-label" for="pack-name-input">持ち物・装備名</label> <input type="text" id="pack-name-input" class="input" placeholder="例：モバイルバッテリー">
+       <!-- Add/Edit Packing Item Form -->
+       <div id="pack-form" class="inline-drawer is-hidden">
+        <input type="hidden" id="pack-edit-id" value="">
+        <div class="field">
+         <label class="field-label" for="pack-name-input">持ち物・装備名</label> <input type="text" id="pack-name-input" class="input" placeholder="例：モバイルバッテリー">
+        </div>
+        <div class="field">
+         <label class="field-label" for="pack-cat-input">カテゴリ</label> <select id="pack-cat-input" class="select"> <option value="衣類">衣類</option> <option value="小物・日用品">小物・日用品</option> <option value="足元・装備">足元・装備</option> <option value="ガジェット">ガジェット</option> <option value="宿泊・移動用品">宿泊・移動用品</option> <option value="貴重品・書類">貴重品・書類</option> <option value="その他">その他</option> </select>
+        </div>
+        <div class="field">
+         <label class="field-label" for="pack-date-input">調達日時（予定・期限）</label> <input type="datetime-local" id="pack-date-input" class="input">
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+         <label class="field-label" for="pack-memo-input">メモ・補足</label> <input type="text" id="pack-memo-input" class="input" placeholder="サイズ感や重量制限の注意点など">
+        </div>
+        <div class="editor-actions" style="grid-column: 1 / -1;">
+         <button type="button" class="btn btn-primary btn-sm" onclick="savePackForm()">保存する</button> <button type="button" class="btn btn-ghost btn-sm" onclick="closePackForm()">キャンセル</button>
+        </div>
+        <p id="pack-form-msg" class="form-error is-hidden"></p>
        </div>
-       <div class="field">
-        <label class="field-label" for="pack-cat-input">カテゴリ</label> <select id="pack-cat-input" class="select"> <option value="衣類">衣類</option> <option value="小物・日用品">小物・日用品</option> <option value="足元・装備">足元・装備</option> <option value="ガジェット">ガジェット</option> <option value="宿泊・移動用品">宿泊・移動用品</option> <option value="貴重品・書類">貴重品・書類</option> <option value="その他">その他</option> </select>
+       <div class="filter-row" role="group" aria-label="持ち物フィルタ">
+        <button type="button" class="filter-btn is-active" id="pack-filter-all" onclick="setPackFilter(&#39;all&#39;)">すべて</button> <button type="button" class="filter-btn" id="pack-filter-pending" onclick="setPackFilter(&#39;pending&#39;)">未完了のみ</button> <button type="button" class="filter-btn" id="pack-filter-dated" onclick="setPackFilter(&#39;dated&#39;)">調達日時設定済</button>
        </div>
-       <div class="field">
-        <label class="field-label" for="pack-date-input">調達日時（予定・期限）</label> <input type="datetime-local" id="pack-date-input" class="input">
-       </div>
-       <div class="field" style="grid-column: 1 / -1;">
-        <label class="field-label" for="pack-memo-input">メモ・補足</label> <input type="text" id="pack-memo-input" class="input" placeholder="サイズ感や重量制限の注意点など">
-       </div>
-       <div class="editor-actions" style="grid-column: 1 / -1;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="savePackForm()">保存する</button> <button type="button" class="btn btn-ghost btn-sm" onclick="closePackForm()">キャンセル</button>
-       </div>
-       <p id="pack-form-msg" class="form-error is-hidden"></p>
-      </div>
-      <div class="filter-row" role="group" aria-label="持ち物フィルタ">
-       <button type="button" class="filter-btn is-active" id="pack-filter-all" onclick="setPackFilter(&#39;all&#39;)">すべて</button> <button type="button" class="filter-btn" id="pack-filter-pending" onclick="setPackFilter(&#39;pending&#39;)">未完了のみ</button> <button type="button" class="filter-btn" id="pack-filter-dated" onclick="setPackFilter(&#39;dated&#39;)">調達日時設定済</button>
-      </div>
-      <div id="pack-list" class="pack-list"></div>
+       <div id="pack-list" class="pack-list"></div>
+      </section>
      </section>
-    </aside>
-   </main>
+     <!-- View 3: Reservation Schedule & Contingency Memo -->
+     <section id="view-reservations" class="view-panel is-hidden" role="tabpanel" aria-labelledby="nav-tab-reservations">
+      <section class="panel-box" aria-labelledby="res-heading">
+       <div class="panel-head">
+        <div class="panel-head-left">
+         <h2 class="section-heading" id="res-heading">予約スケジュール・予備メモ</h2>
+         <span class="progress-mono" id="res-progress">要手配完了 0 / 0 件</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleResForm()"> <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i> 予約を追加 </button>
+       </div>
+       <!-- Add/Edit Reservation Form -->
+       <div id="res-form" class="inline-drawer is-hidden">
+        <input type="hidden" id="res-edit-id" value="">
+        <div class="field">
+         <label class="field-label" for="res-title-input">予約項目名</label> <input type="text" id="res-title-input" class="input" placeholder="例：新幹線・ホテル予約">
+        </div>
+        <div class="field">
+         <label class="field-label" for="res-deadline-input">予約開始日・締切</label> <input type="text" id="res-deadline-input" class="input" placeholder="例：乗車1ヶ月前 10:00〜">
+        </div>
+        <div class="field">
+         <label class="field-label" for="res-priority-input">優先度</label> <select id="res-priority-input" class="select"> <option value="urgent">最優先・今すぐ</option> <option value="soon">早めに</option> <option value="month">1ヶ月前</option> <option value="local">現地・不要</option> </select>
+        </div>
+        <div class="field">
+         <label class="field-label" for="res-status-input">予約状況</label> <select id="res-status-input" class="select"> <option value="未予約">未予約</option> <option value="検討中">検討中</option> <option value="予約待機">予約待機</option> <option value="予約済">予約済</option> <option value="決済済">決済済</option> <option value="予約不要">予約不要</option> </select>
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+         <label class="field-label" for="res-note-input">代替ルート・注意点メモ</label> <textarea id="res-note-input" class="textarea" placeholder="遅延時の代替ルートやキャンセル規定など"></textarea>
+        </div>
+        <div class="editor-actions" style="grid-column: 1 / -1;">
+         <button type="button" class="btn btn-primary btn-sm" onclick="saveResForm()">保存する</button> <button type="button" class="btn btn-ghost btn-sm" onclick="closeResForm()">キャンセル</button>
+        </div>
+        <p id="res-form-msg" class="form-error is-hidden"></p>
+       </div>
+       <!-- Editable Contingency / General Memo -->
+       <div class="weather-box">
+        <h3 class="weather-title"><i data-lucide="file-text" width="16" height="16" aria-hidden="true"></i> 悪天候・遅延時の代替ルール・全体メモ</h3>
+        <textarea id="trip-note-input" class="textarea" placeholder="悪天候・遅延・運休時の代替案やキャンセル方針などを自由に記入できます（自動保存）" oninput="updateTripNote(this.value)"></textarea>
+       </div>
+       <!-- Reservation Checklist -->
+       <div id="res-list" class="res-list"></div>
+      </section>
+     </section>
+    </main>
+   </div>
    <footer class="sources-footer">
     <span>保存方式：お使いのブラウザ内（localStorage）に自動保存されます</span> <span>旅行 乗換案内＆旅程プランナー（空テンプレート版）</span>
    </footer>
@@ -1274,12 +1446,15 @@
       { day: 6, date: `6日目`, title: `Day 6 の行程` }
     ];
 
+    const VALID_VIEWS = [`itinerary`, `packing`, `reservations`];
+
     function buildDefaultData() {
       return {
         plans: [
           { id: `plan_main`, name: `メインプラン`, items: [] }
         ],
         activePlanId: `plan_main`,
+        activeView: `itinerary`,
         reservations: [],
         packing: [],
         tripNote: ``,
@@ -1492,6 +1667,7 @@
       if (barL) barL.style.width = `${((totals.lodging / denom) * 100).toFixed(2)}%`;
       if (barF) barF.style.width = `${((totals.food / denom) * 100).toFixed(2)}%`;
       if (barO) barO.style.width = `${((totals.other / denom) * 100).toFixed(2)}%`;
+      updateViewNavBadges();
     }
 
     function renderInlineEditorHtml(editorState) {
@@ -1768,6 +1944,7 @@
 
       if (items.length === 0) {
         listEl.innerHTML = `<div class="empty-state"><span>予約項目がありません。「予約を追加」から登録できます。</span></div>`;
+        updateViewNavBadges();
         return;
       }
 
@@ -1803,6 +1980,7 @@
         </div>`;
       }
       listEl.innerHTML = html;
+      updateViewNavBadges();
     }
 
     function renderPackingList() {
@@ -1836,6 +2014,7 @@
 
       if (filtered.length === 0) {
         listEl.innerHTML = `<div class="empty-state"><span>表示条件に一致する持ち物がありません。フィルタ切替または「持ち物を追加」を行ってください。</span></div>`;
+        updateViewNavBadges();
         return;
       }
 
@@ -1868,6 +2047,71 @@
         </div>`;
       }
       listEl.innerHTML = html;
+      updateViewNavBadges();
+    }
+
+    function getActiveView() {
+      return VALID_VIEWS.includes(appState.activeView) ? appState.activeView : `itinerary`;
+    }
+
+    function renderActiveView() {
+      const current = getActiveView();
+      for (let i = 0; i < VALID_VIEWS.length; i++) {
+        const key = VALID_VIEWS[i];
+        const panel = document.getElementById(`view-${key}`);
+        const tab = document.getElementById(`nav-tab-${key}`);
+        const isActive = key === current;
+        if (panel) panel.classList.toggle(`is-hidden`, !isActive);
+        if (tab) {
+          tab.classList.toggle(`is-active`, isActive);
+          tab.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+        }
+      }
+    }
+
+    function updateViewNavBadges() {
+      const itBadge = document.getElementById(`nav-badge-itinerary`);
+      const packBadge = document.getElementById(`nav-badge-packing`);
+      const resBadge = document.getElementById(`nav-badge-reservations`);
+
+      if (itBadge) {
+        const plan = getActivePlan();
+        const count = plan && Array.isArray(plan.items) ? plan.items.length : 0;
+        itBadge.textContent = `${count}件`;
+      }
+
+      if (packBadge) {
+        const packItems = appState.packing || [];
+        let checkedCount = 0;
+        for (let i = 0; i < packItems.length; i++) {
+          if (packItems[i].checked) checkedCount++;
+        }
+        packBadge.textContent = `${checkedCount}/${packItems.length}`;
+      }
+
+      if (resBadge) {
+        const resItems = appState.reservations || [];
+        let doneCount = 0;
+        let targetCount = 0;
+        for (let i = 0; i < resItems.length; i++) {
+          if (resItems[i].status !== `予約不要`) {
+            targetCount++;
+            if (resItems[i].status === `予約済` || resItems[i].status === `決済済`) doneCount++;
+          }
+        }
+        resBadge.textContent = `${doneCount}/${targetCount}`;
+      }
+    }
+
+    function switchView(viewKey) {
+      if (!VALID_VIEWS.includes(viewKey)) return;
+      appState.activeView = viewKey;
+      renderActiveView();
+      persistState();
+      const contentEl = document.getElementById(`workspace-content`);
+      if (contentEl && contentEl.getBoundingClientRect().top < 0) {
+        contentEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
     }
 
     function refreshIcons() {
@@ -1877,12 +2121,14 @@
     }
 
     function renderAll() {
+      renderActiveView();
       renderPlanBar();
       renderBudgetSummary();
       renderTimeline();
       renderTripNote();
       renderReservations();
       renderPackingList();
+      updateViewNavBadges();
       refreshIcons();
     }
 
@@ -2440,7 +2686,10 @@
         if (raw) {
           const saved = JSON.parse(raw);
           if (saved && Array.isArray(saved.plans) && saved.plans.length > 0) {
-            appState = saved;
+            appState = Object.assign(buildDefaultData(), saved);
+            if (!VALID_VIEWS.includes(appState.activeView)) {
+              appState.activeView = `itinerary`;
+            }
             setSaveStatus(`保存データ読込済`, false);
           }
         }
