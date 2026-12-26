@@ -92,6 +92,47 @@
       --dur-short: 220ms;
     }
 
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #161616;
+      --surface-container-low: #202020;
+      --surface-container: #262626;
+      --surface-container-high: #393939;
+
+      --on-surface: #f4f4f4;
+      --on-surface-variant: #c6c6c6;
+
+      --outline: #8d8d8d;
+      --outline-variant: #393939;
+      --rail-line: #525252;
+
+      --primary: #4589ff;
+      --primary-hover: #78a9ff;
+      --on-primary: #161616;
+      --primary-container: #002d9c;
+      --on-primary-container: #edf5ff;
+      --secondary: #a8a8a8;
+      --tertiary: #42be65;
+      --tertiary-container: #07381a;
+      --error: #ff8389;
+      --error-container: #4c0b10;
+      --on-error: #161616;
+
+      --positive: #42be65;
+      --warning: #f1c21b;
+      --warning-container: #382c00;
+      --focus: #78a9ff;
+
+      --data-1: #4589ff;
+      --data-2: #be95ff;
+      --data-3: #08bdba;
+      --data-4: #ff7eb6;
+      --data-context: #8d8d8d;
+
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.45);
+      --shadow-2: 0 4px 14px rgb(0 0 0 / 0.6);
+    }
+
     /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -247,6 +288,24 @@
       background: var(--error);
       color: var(--on-error);
       border-color: var(--error);
+    }
+    .btn-danger-armed:hover {
+      background: #b81921;
+      border-color: #b81921;
+    }
+    html[data-theme="dark"] .btn-danger-armed {
+      background: #da1e28;
+      color: #ffffff;
+      border-color: #da1e28;
+    }
+    html[data-theme="dark"] .btn-danger-armed:hover {
+      background: #fa4d56;
+      border-color: #fa4d56;
+    }
+    .btn-icon-sm {
+      min-height: 32px;
+      min-width: 32px;
+      padding: 0 var(--space-xs);
     }
     .btn:disabled {
       opacity: 0.45;
@@ -594,6 +653,276 @@
       background: var(--primary-container);
       border-color: var(--primary);
     }
+    .day-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Trip Schedule Settings Strip */
+    .trip-settings-bar {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .trip-settings-fields {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .trip-settings-fields .field {
+      min-width: 150px;
+    }
+    .trip-settings-fields .field.field-compact {
+      min-width: 110px;
+    }
+    .trip-settings-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Plan Comparison Table */
+    .compare-table-wrap {
+      grid-column: 1 / -1;
+      overflow-x: auto;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--label-size);
+      background: var(--background);
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--rule);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .compare-table th:first-child,
+    .compare-table td:first-child {
+      text-align: left;
+    }
+    .compare-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .compare-table tr.is-current-plan {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .compare-mono {
+      font-family: var(--font-label);
+    }
+    .diff-pos { color: var(--error); }
+    .diff-neg { color: var(--positive); }
+    .diff-zero { color: var(--on-surface-variant); }
+
+    /* Day Collapse & Title Edit */
+    .day-block.is-collapsed .segment-list {
+      display: none;
+    }
+    .day-collapse-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .day-collapse-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .day-chevron-svg {
+      display: block;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .day-block.is-collapsed .day-chevron-svg {
+      transform: rotate(-90deg);
+    }
+    .btn-day-rename {
+      min-height: 28px;
+      padding: 2px var(--space-xs);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-day-rename:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .day-title-edit-input {
+      min-height: 32px;
+      padding: 2px var(--space-sm);
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      font-weight: 600;
+      font-size: var(--body-size);
+      width: min(260px, 100%);
+    }
+    .day-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Transfer Gap & Duration */
+    .seg-duration {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: 1px var(--space-xs);
+      border-radius: var(--rounded);
+    }
+    .seg-duration.is-warn {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .transfer-gap-row {
+      display: grid;
+      grid-template-columns: 68px 28px minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 4px var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: var(--rule);
+    }
+    .transfer-gap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: var(--rule);
+    }
+    .transfer-gap-pill.is-conflict {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+      font-weight: 600;
+    }
+
+    /* Reservation Code & URL Extras */
+    .res-extras {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: 2px;
+    }
+    .res-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--surface-container);
+      border: var(--rule);
+      padding: 2px var(--space-sm);
+    }
+    .res-copy-btn {
+      background: transparent;
+      border: 0;
+      color: var(--primary);
+      cursor: pointer;
+      font-size: var(--label-size);
+      padding: 2px 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 500;
+    }
+    .res-copy-btn:hover {
+      text-decoration: underline;
+    }
+    .res-url-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: var(--label-size);
+      color: var(--primary);
+      text-decoration: none;
+      padding: 2px var(--space-xs);
+    }
+    .res-url-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Packing Toolbar, Due-date Badges & Templates */
+    .pack-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .pack-cat-filter-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .pack-cat-select {
+      min-height: 36px;
+      width: auto;
+      min-width: 150px;
+      font-size: var(--label-size);
+    }
+    .tag-overdue {
+      background: var(--error-container);
+      color: var(--error);
+      font-weight: 600;
+    }
+    .tag-soon {
+      background: var(--warning-container);
+      color: var(--warning);
+      font-weight: 600;
+    }
+    .template-drawer {
+      background: var(--background);
+      border: var(--rule);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .template-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .template-feedback {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin: 0;
+    }
 
     /* Transit Timeline */
     .timeline-days {
@@ -620,7 +949,7 @@
     .day-title-group {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       gap: var(--space-sm);
     }
     .day-badge {
@@ -786,11 +1115,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-lg);
       background: var(--surface-container);
       color: var(--on-surface);
       flex-shrink: 0;
+    }
+    .seg-icon-badge svg {
+      display: block;
     }
     .seg-icon-badge.cat-transit { color: var(--data-1); }
     .seg-icon-badge.cat-lodging { color: var(--data-2); }
@@ -811,14 +1144,17 @@
       flex-wrap: wrap;
       align-items: center;
       gap: var(--space-sm);
+      padding-left: calc(26px + var(--space-xs));
     }
     .seg-detail {
       color: var(--on-surface);
-      font-size: var(--body-size);
+      font-size: 0.8125rem;
+      font-weight: 600;
     }
     .seg-memo {
       color: var(--on-surface-variant);
       font-size: var(--label-size);
+      padding-left: calc(26px + var(--space-xs));
       margin: 0;
     }
 
@@ -844,6 +1180,13 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: var(--space-sm);
+    }
+    .seg-cost-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--space-xs);
     }
     .seg-cost {
       font-family: var(--font-label);
@@ -1111,6 +1454,87 @@
       gap: var(--space-sm);
     }
 
+    /* Confirmation Modal (Carbon Danger Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgb(22 22 22 / 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .modal-dialog {
+      background: var(--background);
+      border: var(--rule);
+      border-top: 3px solid var(--error);
+      box-shadow: var(--shadow-2);
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .modal-title-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .modal-warn-icon {
+      color: var(--error);
+      flex-shrink: 0;
+    }
+    .modal-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .modal-close-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .modal-close-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .modal-body {
+      padding: var(--space-md);
+    }
+    .modal-desc {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--rule);
+    }
+
     .is-hidden { display: none !important; }
 
     /* Responsive Breakpoints */
@@ -1196,6 +1620,13 @@
       .insert-slot {
         grid-template-columns: 54px 22px minmax(0, 1fr);
       }
+      .transfer-gap-row {
+        grid-template-columns: 54px 22px minmax(0, 1fr);
+      }
+      .trip-settings-fields .field {
+        min-width: 130px;
+        flex: 1 1 130px;
+      }
       .seg-right {
         grid-column: 1 / -1;
         flex-direction: row;
@@ -1213,6 +1644,10 @@
         grid-template-columns: minmax(0, 1fr) auto;
         justify-content: stretch;
       }
+      .modal-footer {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1220,6 +1655,83 @@
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print / PDF Optimization */
+    @media print {
+      :root,
+      html[data-theme="dark"] {
+        color-scheme: light !important;
+        --background: #ffffff !important;
+        --surface-container-low: #f7f7f7 !important;
+        --surface-container: #f4f4f4 !important;
+        --surface-container-high: #e5e5e5 !important;
+        --on-surface: #161616 !important;
+        --on-surface-variant: #444444 !important;
+        --outline: #8d8d8d !important;
+        --outline-variant: #d0d0d0 !important;
+        --primary: #0f62fe !important;
+        --primary-container: #e8f0fe !important;
+        --on-primary-container: #161616 !important;
+        --error: #da1e28 !important;
+        --error-container: #fff1f1 !important;
+        --warning: #8e6a00 !important;
+        --warning-container: #fdf6dd !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #161616 !important;
+        font-size: 11pt;
+      }
+      .page-grid {
+        max-width: none;
+        padding: 0;
+        gap: 12pt;
+      }
+      .app-shell {
+        display: block;
+      }
+      .header-utility,
+      .view-nav,
+      .plan-actions,
+      .inline-drawer,
+      .template-drawer,
+      .trip-settings-bar,
+      .day-jump-bar,
+      .insert-slot,
+      .seg-actions,
+      .day-collapse-btn,
+      .day-header-actions,
+      .panel-head button,
+      .filter-row,
+      .pack-toolbar,
+      .res-controls button,
+      .pack-bottom button,
+      .res-copy-btn,
+      .modal-backdrop {
+        display: none !important;
+      }
+      .day-block.is-collapsed .segment-list {
+        display: flex !important;
+      }
+      .day-block,
+      .budget-panel,
+      .panel-box {
+        break-inside: auto;
+      }
+      .segment-row,
+      .res-card,
+      .pack-item,
+      .weather-box,
+      .day-header {
+        break-inside: avoid;
+      }
+      .plan-tabs {
+        border-bottom: 1px solid #ccc;
+      }
+      .plan-tab:not(.is-active) {
+        display: none !important;
       }
     }
   </style>
@@ -1234,7 +1746,14 @@
       <p class="header-subtitle">時系列の縦タイムラインで発着時刻・区間・費用を接続し、バーから旅程・持ち物チェックリスト・予約チェックを切り替えて一元管理します。</p>
      </div>
      <div class="header-utility">
-      <span id="save-status" class="save-status" aria-live="polite"> <i data-lucide="check" width="14" height="14" aria-hidden="true"></i> 読込完了 </span> <button type="button" class="btn btn-secondary btn-sm" onclick="exportPlanText()"> <i data-lucide="download" width="14" height="14" aria-hidden="true"></i> 旅程エクスポート </button> <button type="button" id="reset-all-btn" class="btn btn-ghost btn-sm" onclick="handleResetAll(this)"> <i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i> 初期状態に戻す </button>
+      <span id="save-status" class="save-status" aria-live="polite"> <i data-lucide="check" width="14" height="14" aria-hidden="true"></i> 読込完了 </span>
+      <button type="button" id="theme-toggle-btn" class="btn btn-ghost btn-sm" onclick="toggleTheme()" aria-label="テーマ切替"> <i data-lucide="moon" width="14" height="14" aria-hidden="true"></i> ダーク </button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="exportBackupJson()"> <i data-lucide="save" width="14" height="14" aria-hidden="true"></i> JSON保存 </button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="triggerImportBackupJson()"> <i data-lucide="upload" width="14" height="14" aria-hidden="true"></i> JSON読込 </button>
+      <input type="file" id="json-import-input" class="is-hidden" accept=".json,application/json" onchange="handleImportBackupFile(this)">
+      <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()"> <i data-lucide="printer" width="14" height="14" aria-hidden="true"></i> 印刷 / PDF </button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="exportPlanText()"> <i data-lucide="download" width="14" height="14" aria-hidden="true"></i> テキスト出力 </button>
+      <button type="button" id="reset-all-btn" class="btn btn-ghost btn-sm" onclick="handleResetAll(this)"> <i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i> 初期状態に戻す </button>
      </div>
     </div>
    </header>
@@ -1275,7 +1794,11 @@
        <div class="plan-bar-row">
         <div id="plan-tabs" class="plan-tabs" role="tablist" aria-label="旅程プラン"></div>
         <div class="plan-actions">
-         <button type="button" class="btn btn-primary btn-sm" onclick="togglePlanDrawer(&#39;create&#39;)"> <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i> 新規プラン作成 </button> <button type="button" class="btn btn-secondary btn-sm" onclick="togglePlanDrawer(&#39;copy&#39;)"> <i data-lucide="copy" width="14" height="14" aria-hidden="true"></i> 他プランへ予定コピー </button> <button type="button" id="delete-plan-btn" class="btn btn-danger-ghost btn-sm" onclick="handleDeleteActivePlan(this)"> <i data-lucide="trash-2" width="14" height="14" aria-hidden="true"></i> 選択中プラン削除 </button>
+         <button type="button" class="btn btn-primary btn-sm" onclick="togglePlanDrawer(&#39;create&#39;)"> <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i> 新規プラン作成 </button>
+         <button type="button" class="btn btn-ghost btn-sm" onclick="togglePlanDrawer(&#39;rename&#39;)"> <i data-lucide="pencil" width="14" height="14" aria-hidden="true"></i> プラン名変更 </button>
+         <button type="button" class="btn btn-secondary btn-sm" onclick="togglePlanDrawer(&#39;copy&#39;)"> <i data-lucide="copy" width="14" height="14" aria-hidden="true"></i> 他プランへ予定コピー </button>
+         <button type="button" class="btn btn-ghost btn-sm" onclick="togglePlanDrawer(&#39;compare&#39;)"> <i data-lucide="columns-2" width="14" height="14" aria-hidden="true"></i> プラン比較 </button>
+         <button type="button" id="delete-plan-btn" class="btn btn-danger-ghost btn-sm" onclick="handleDeleteActivePlan(this)"> <i data-lucide="trash-2" width="14" height="14" aria-hidden="true"></i> 選択中プラン削除 </button>
         </div>
        </div>
        <!-- Inline Create Plan Drawer -->
@@ -1291,6 +1814,16 @@
         </div>
         <p id="create-plan-msg" class="form-error is-hidden"></p>
        </div>
+       <!-- Inline Rename Plan Drawer -->
+       <div id="drawer-rename-plan" class="inline-drawer is-hidden">
+        <div class="field">
+         <label class="field-label" for="rename-plan-input">選択中プランの新しい名前</label> <input type="text" id="rename-plan-input" class="input" placeholder="例：公共交通メインプラン">
+        </div>
+        <div class="editor-actions">
+         <button type="button" class="btn btn-primary btn-sm" onclick="executeRenamePlan()">変更を保存</button> <button type="button" class="btn btn-ghost btn-sm" onclick="togglePlanDrawer(&#39;none&#39;)">閉じる</button>
+        </div>
+        <p id="rename-plan-msg" class="form-error is-hidden"></p>
+       </div>
        <!-- Inline Copy Plan Drawer -->
        <div id="drawer-copy-plan" class="inline-drawer is-hidden">
         <div class="field">
@@ -1300,7 +1833,7 @@
          <label class="field-label" for="copy-target-plan">コピー先プラン</label> <select id="copy-target-plan" class="select"></select>
         </div>
         <div class="field">
-         <label class="field-label" for="copy-scope">対象日程</label> <select id="copy-scope" class="select"> <option value="all">全日程（Day 1〜Day 6）</option> <option value="1">Day 1 のみ</option> <option value="2">Day 2 のみ</option> <option value="3">Day 3 のみ</option> <option value="4">Day 4 のみ</option> <option value="5">Day 5 のみ</option> <option value="6">Day 6 のみ</option> </select>
+         <label class="field-label" for="copy-scope">対象日程</label> <select id="copy-scope" class="select"></select>
         </div>
         <div class="field">
          <label class="field-label" for="copy-mode">反映方法</label> <select id="copy-mode" class="select"> <option value="replace">対象日程を上書き</option> <option value="append">既存予定の末尾に追加</option> </select>
@@ -1309,6 +1842,13 @@
          <button type="button" class="btn btn-primary btn-sm" onclick="executeCopyPlan()">コピーを実行</button> <button type="button" class="btn btn-ghost btn-sm" onclick="togglePlanDrawer(&#39;none&#39;)">閉じる</button>
         </div>
         <p id="copy-plan-msg" class="form-error is-hidden"></p>
+       </div>
+       <!-- Inline Plan Comparison Drawer -->
+       <div id="drawer-compare-plan" class="inline-drawer is-hidden">
+        <div id="plan-compare-container" class="compare-table-wrap"></div>
+        <div class="editor-actions" style="grid-column: 1 / -1;">
+         <button type="button" class="btn btn-ghost btn-sm" onclick="togglePlanDrawer(&#39;none&#39;)">比較を閉じる</button>
+        </div>
        </div>
       </section>
       <!-- Automatic Budget Summary -->
@@ -1340,12 +1880,42 @@
         </div>
        </div>
       </div>
-      <!-- Day Jump Navigation -->
-      <div class="day-jump-bar">
-       <div class="day-jump-links">
-        <button type="button" class="day-pill" onclick="jumpToDay(1)">Day 1</button> <button type="button" class="day-pill" onclick="jumpToDay(2)">Day 2</button> <button type="button" class="day-pill" onclick="jumpToDay(3)">Day 3</button> <button type="button" class="day-pill" onclick="jumpToDay(4)">Day 4</button> <button type="button" class="day-pill" onclick="jumpToDay(5)">Day 5</button> <button type="button" class="day-pill" onclick="jumpToDay(6)">Day 6</button>
+      <!-- Trip Schedule Settings (Start Date, Day Count, Collapse Controls) -->
+      <div class="trip-settings-bar">
+       <div class="trip-settings-fields">
+        <div class="field">
+         <label class="field-label" for="trip-start-date">出発日（任意・日付自動表示）</label>
+         <input type="date" id="trip-start-date" class="input" onchange="updateTripStartDate(this.value)">
+        </div>
+        <div class="field field-compact">
+         <label class="field-label" for="trip-day-count">旅行日数</label>
+         <select id="trip-day-count" class="select" onchange="handleDayCountChange(this)">
+          <option value="1">1日間（日帰り）</option>
+          <option value="2">2日間（1泊2日）</option>
+          <option value="3">3日間（2泊3日）</option>
+          <option value="4">4日間（3泊4日）</option>
+          <option value="5">5日間（4泊5日）</option>
+          <option value="6" selected>6日間（5泊6日）</option>
+          <option value="7">7日間（6泊7日）</option>
+          <option value="8">8日間</option>
+          <option value="9">9日間</option>
+          <option value="10">10日間</option>
+          <option value="11">11日間</option>
+          <option value="12">12日間</option>
+          <option value="13">13日間</option>
+          <option value="14">14日間</option>
+         </select>
+        </div>
        </div>
-       <button type="button" class="btn btn-primary btn-sm" onclick="openAddSegment(1, 0)"> <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i> 新しい予定を追加 </button>
+       <div class="trip-settings-actions">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="setAllDaysCollapsed(false)">すべて展開</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="setAllDaysCollapsed(true)">すべて折りたたむ</button>
+       </div>
+      </div>
+      <!-- Day Filter & Jump Navigation -->
+      <div class="day-jump-bar">
+       <div id="day-jump-links" class="day-jump-links" role="group" aria-label="表示日程フィルタ"></div>
+       <button type="button" class="btn btn-primary btn-sm" onclick="openAddSegmentFromToolbar()"> <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i> 新しい予定を追加 </button>
       </div>
       <!-- Vertical Transit Timeline -->
       <div id="timeline-container" class="timeline-days"></div>
@@ -1358,7 +1928,21 @@
          <h2 class="section-heading" id="pack-heading">持ち物チェックリスト</h2>
          <span class="progress-mono" id="pack-progress">準備完了 0 / 0 件</span>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="togglePackForm()"> <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i> 持ち物を追加 </button>
+        <div class="editor-actions">
+         <button type="button" class="btn btn-ghost btn-sm" onclick="togglePackTemplateDrawer()"> <i data-lucide="package-plus" width="14" height="14" aria-hidden="true"></i> 定番テンプレート </button>
+         <button type="button" class="btn btn-secondary btn-sm" onclick="togglePackForm()"> <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i> 持ち物を追加 </button>
+        </div>
+       </div>
+       <!-- Generic Packing Template Presets Drawer -->
+       <div id="pack-template-drawer" class="template-drawer is-hidden">
+        <span class="field-label">定番の持ち物セットを一括追加します（すでに登録済みの同名アイテムは重複追加されません）</span>
+        <div class="template-grid">
+         <button type="button" class="btn btn-secondary btn-sm" onclick="addPackTemplate(&#39;basic&#39;)">基本セット（貴重品・充電類）</button>
+         <button type="button" class="btn btn-secondary btn-sm" onclick="addPackTemplate(&#39;stay&#39;)">宿泊・衣類セット</button>
+         <button type="button" class="btn btn-secondary btn-sm" onclick="addPackTemplate(&#39;comfort&#39;)">雨天・快適グッズ</button>
+         <button type="button" class="btn btn-ghost btn-sm" onclick="togglePackTemplateDrawer()">閉じる</button>
+        </div>
+        <p id="pack-template-msg" class="template-feedback is-hidden"></p>
        </div>
        <!-- Add/Edit Packing Item Form -->
        <div id="pack-form" class="inline-drawer is-hidden">
@@ -1380,8 +1964,25 @@
         </div>
         <p id="pack-form-msg" class="form-error is-hidden"></p>
        </div>
-       <div class="filter-row" role="group" aria-label="持ち物フィルタ">
-        <button type="button" class="filter-btn is-active" id="pack-filter-all" onclick="setPackFilter(&#39;all&#39;)">すべて</button> <button type="button" class="filter-btn" id="pack-filter-pending" onclick="setPackFilter(&#39;pending&#39;)">未完了のみ</button> <button type="button" class="filter-btn" id="pack-filter-dated" onclick="setPackFilter(&#39;dated&#39;)">調達日時設定済</button>
+       <div class="pack-toolbar">
+        <div class="filter-row" role="group" aria-label="持ち物フィルタ">
+         <button type="button" class="filter-btn is-active" id="pack-filter-all" onclick="setPackFilter(&#39;all&#39;)">すべて</button>
+         <button type="button" class="filter-btn" id="pack-filter-pending" onclick="setPackFilter(&#39;pending&#39;)">未完了のみ</button>
+         <button type="button" class="filter-btn" id="pack-filter-dated" onclick="setPackFilter(&#39;dated&#39;)">調達日時設定済</button>
+        </div>
+        <div class="pack-cat-filter-wrap">
+         <label class="field-label" for="pack-cat-filter">カテゴリ:</label>
+         <select id="pack-cat-filter" class="select pack-cat-select" onchange="setPackCategoryFilter(this.value)">
+          <option value="all">すべてのカテゴリ</option>
+          <option value="衣類">衣類</option>
+          <option value="小物・日用品">小物・日用品</option>
+          <option value="足元・装備">足元・装備</option>
+          <option value="ガジェット">ガジェット</option>
+          <option value="宿泊・移動用品">宿泊・移動用品</option>
+          <option value="貴重品・書類">貴重品・書類</option>
+          <option value="その他">その他</option>
+         </select>
+        </div>
        </div>
        <div id="pack-list" class="pack-list"></div>
       </section>
@@ -1411,6 +2012,12 @@
         <div class="field">
          <label class="field-label" for="res-status-input">予約状況</label> <select id="res-status-input" class="select"> <option value="未予約">未予約</option> <option value="検討中">検討中</option> <option value="予約待機">予約待機</option> <option value="予約済">予約済</option> <option value="決済済">決済済</option> <option value="予約不要">予約不要</option> </select>
         </div>
+        <div class="field">
+         <label class="field-label" for="res-code-input">予約番号・確認コード（任意）</label> <input type="text" id="res-code-input" class="input" placeholder="例：ABC-123456">
+        </div>
+        <div class="field">
+         <label class="field-label" for="res-url-input">予約・確認ページURL（任意）</label> <input type="url" id="res-url-input" class="input" placeholder="https://example.com">
+        </div>
         <div class="field" style="grid-column: 1 / -1;">
          <label class="field-label" for="res-note-input">代替ルート・注意点メモ</label> <textarea id="res-note-input" class="textarea" placeholder="遅延時の代替ルートやキャンセル規定など"></textarea>
         </div>
@@ -1424,6 +2031,13 @@
         <h3 class="weather-title"><i data-lucide="file-text" width="16" height="16" aria-hidden="true"></i> 悪天候・遅延時の代替ルール・全体メモ</h3>
         <textarea id="trip-note-input" class="textarea" placeholder="悪天候・遅延・運休時の代替案やキャンセル方針などを自由に記入できます（自動保存）" oninput="updateTripNote(this.value)"></textarea>
        </div>
+       <!-- Reservation Filter Bar -->
+       <div class="filter-row" role="group" aria-label="予約フィルタ">
+        <button type="button" class="filter-btn is-active" id="res-filter-all" onclick="setResFilter(&#39;all&#39;)">すべて</button>
+        <button type="button" class="filter-btn" id="res-filter-pending" onclick="setResFilter(&#39;pending&#39;)">未予約・検討中</button>
+        <button type="button" class="filter-btn" id="res-filter-urgent" onclick="setResFilter(&#39;urgent&#39;)">最優先のみ</button>
+        <button type="button" class="filter-btn" id="res-filter-done" onclick="setResFilter(&#39;done&#39;)">手配完了</button>
+       </div>
        <!-- Reservation Checklist -->
        <div id="res-list" class="res-list"></div>
       </section>
@@ -1434,19 +2048,55 @@
     <span>保存方式：お使いのブラウザ内（localStorage）に自動保存されます</span> <span>旅行 乗換案内＆旅程プランナー（空テンプレート版）</span>
    </footer>
   </div>
+  <!-- Confirmation Modal for Destructive Actions -->
+  <div id="confirm-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-desc" onclick="handleConfirmBackdropClick(event)">
+   <div class="modal-dialog" onclick="event.stopPropagation()">
+    <div class="modal-header">
+     <div class="modal-title-row">
+      <span id="confirm-modal-icon" aria-hidden="true"></span>
+      <h2 id="confirm-modal-title" class="modal-title">削除の確認</h2>
+     </div>
+     <button type="button" class="modal-close-btn" aria-label="キャンセルして閉じる" onclick="closeConfirmModal()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg>
+     </button>
+    </div>
+    <div class="modal-body">
+     <p id="confirm-modal-desc" class="modal-desc"></p>
+    </div>
+    <div class="modal-footer">
+     <button type="button" id="confirm-cancel-btn" class="btn btn-ghost" onclick="closeConfirmModal()">キャンセル</button>
+     <button type="button" id="confirm-ok-btn" class="btn btn-danger-armed" onclick="executeConfirmModal()">はい（削除する）</button>
+    </div>
+   </div>
+  </div>
   <script>
     const STORAGE_KEY = `trip_planner_blank_v1`;
-
-    const DAY_META = [
-      { day: 1, date: `1日目`, title: `Day 1 の行程` },
-      { day: 2, date: `2日目`, title: `Day 2 の行程` },
-      { day: 3, date: `3日目`, title: `Day 3 の行程` },
-      { day: 4, date: `4日目`, title: `Day 4 の行程` },
-      { day: 5, date: `5日目`, title: `Day 5 の行程` },
-      { day: 6, date: `6日目`, title: `Day 6 の行程` }
-    ];
-
     const VALID_VIEWS = [`itinerary`, `packing`, `reservations`];
+    const VALID_THEMES = [`light`, `dark`];
+    const WEEKDAYS_JA = [`日`, `月`, `火`, `水`, `木`, `金`, `土`];
+
+    const PACK_TEMPLATES = {
+      basic: [
+        { name: `財布・現金・キャッシュカード`, category: `貴重品・書類`, memo: `小銭や交通系ICカードも確認` },
+        { name: `身分証明書・健康保険証`, category: `貴重品・書類`, memo: `必要な割引証や予約控えも一緒にまとめる` },
+        { name: `スマートフォン充電器・ケーブル`, category: `ガジェット`, memo: `コンセント口数に注意` },
+        { name: `モバイルバッテリー`, category: `ガジェット`, memo: `満充電にしておく（飛行機利用時は機内持込）` },
+        { name: `常備薬・絆創膏`, category: `小物・日用品`, memo: `酔い止めや頭痛薬など普段使いのもの` }
+      ],
+      stay: [
+        { name: `着替え・下着・靴下`, category: `衣類`, memo: `宿泊数＋予備1日分を目安に` },
+        { name: `パジャマ・部屋着`, category: `衣類`, memo: `宿泊先に部屋着がない場合に備えて` },
+        { name: `歯ブラシ・洗面・スキンケア用品`, category: `宿泊・移動用品`, memo: `宿泊先のアメニティ有無を事前確認` },
+        { name: `ハンカチ・ミニタオル`, category: `小物・日用品`, memo: `手洗い・汗拭き用` },
+        { name: `ビニール袋・ランドリーバッグ`, category: `宿泊・移動用品`, memo: `使用済み衣類の仕分けやゴミ袋に` }
+      ],
+      comfort: [
+        { name: `折りたたみ傘・レインウェア`, category: `足元・装備`, memo: `急な天候変化に備えて` },
+        { name: `ポケットティッシュ・ウェットティッシュ`, category: `小物・日用品`, memo: `移動中の軽食や手拭きに便利` },
+        { name: `エコバッグ・サブバッグ`, category: `小物・日用品`, memo: `お土産や現地での街歩き用` },
+        { name: `耳栓・アイマスク・マスク`, category: `宿泊・移動用品`, memo: `長距離移動や宿泊時の快眠対策` }
+      ]
+    };
 
     function buildDefaultData() {
       return {
@@ -1455,17 +2105,181 @@
         ],
         activePlanId: `plan_main`,
         activeView: `itinerary`,
+        theme: `light`,
+        tripStartDate: ``,
+        dayCount: 6,
+        dayTitles: {},
+        collapsedDays: {},
+        activeDayFilter: `all`,
         reservations: [],
+        resFilter: `all`,
         packing: [],
-        tripNote: ``,
         packFilter: `all`,
+        packCategoryFilter: `all`,
+        tripNote: ``,
         nextSeq: 100
       };
     }
 
     let appState = buildDefaultData();
     let activeEditor = null; // { mode: 'edit'|'insert', day: number, insertIndex: number, itemId: string|null }
-    let activePlanDrawer = `none`; // 'none'|'create'|'copy'
+    let activePlanDrawer = `none`; // 'none'|'create'|'rename'|'copy'|'compare'
+    let editingDayTitle = null; // number|null
+
+    function normalizeState(raw) {
+      const merged = Object.assign(buildDefaultData(), raw || {});
+      if (!Array.isArray(merged.plans) || merged.plans.length === 0) {
+        merged.plans = buildDefaultData().plans;
+      }
+      let maxItemDay = 1;
+      merged.plans = merged.plans.map(function (p, idx) {
+        const items = Array.isArray(p && p.items) ? p.items : [];
+        for (let i = 0; i < items.length; i++) {
+          const d = Number(items[i].day) || 1;
+          if (d > maxItemDay) maxItemDay = d;
+        }
+        return {
+          id: (p && p.id) ? String(p.id) : `plan_${idx + 1}`,
+          name: (p && p.name) ? String(p.name) : `プラン ${idx + 1}`,
+          items: items
+        };
+      });
+      let dc = parseInt(merged.dayCount, 10);
+      if (isNaN(dc) || dc < 1) dc = 6;
+      if (dc < maxItemDay) dc = maxItemDay;
+      if (dc > 14) dc = 14;
+      merged.dayCount = dc;
+      if (!merged.dayTitles || typeof merged.dayTitles !== `object` || Array.isArray(merged.dayTitles)) merged.dayTitles = {};
+      if (!merged.collapsedDays || typeof merged.collapsedDays !== `object` || Array.isArray(merged.collapsedDays)) merged.collapsedDays = {};
+      if (!Array.isArray(merged.reservations)) merged.reservations = [];
+      if (!Array.isArray(merged.packing)) merged.packing = [];
+      if (!VALID_VIEWS.includes(merged.activeView)) merged.activeView = `itinerary`;
+      if (!VALID_THEMES.includes(merged.theme)) merged.theme = `light`;
+      if (merged.activeDayFilter !== `all`) {
+        const df = Number(merged.activeDayFilter);
+        merged.activeDayFilter = (df >= 1 && df <= merged.dayCount) ? df : `all`;
+      }
+      if (!merged.resFilter) merged.resFilter = `all`;
+      if (!merged.packFilter) merged.packFilter = `all`;
+      if (!merged.packCategoryFilter) merged.packCategoryFilter = `all`;
+      return merged;
+    }
+
+    function getDayCount() {
+      const n = parseInt(appState.dayCount, 10);
+      if (isNaN(n) || n < 1) return 6;
+      return Math.min(14, n);
+    }
+
+    function formatDayDateLabel(dayNum) {
+      const start = appState.tripStartDate || ``;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(start)) {
+        const parts = start.split(`-`);
+        const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]) + (dayNum - 1));
+        if (!isNaN(dt.getTime())) {
+          const m = dt.getMonth() + 1;
+          const d = dt.getDate();
+          const w = WEEKDAYS_JA[dt.getDay()];
+          return `${m}/${d}(${w})`;
+        }
+      }
+      return `${dayNum}日目`;
+    }
+
+    function getDayMeta(dayNum) {
+      const custom = appState.dayTitles && appState.dayTitles[String(dayNum)];
+      return {
+        day: dayNum,
+        date: formatDayDateLabel(dayNum),
+        title: (custom && custom.trim()) ? custom.trim() : `Day ${dayNum} の行程`
+      };
+    }
+
+    function getDayMetaList() {
+      const count = getDayCount();
+      const list = [];
+      for (let d = 1; d <= count; d++) {
+        list.push(getDayMeta(d));
+      }
+      return list;
+    }
+
+    function parseTimeMinutes(str) {
+      if (!str) return null;
+      const m = String(str).match(/^\s*(\d{1,2})\s*[:：]\s*(\d{2})\s*$/);
+      if (!m) return null;
+      const hh = parseInt(m[1], 10);
+      const mm = parseInt(m[2], 10);
+      if (hh < 0 || hh > 29 || mm < 0 || mm > 59) return null;
+      return hh * 60 + mm;
+    }
+
+    function formatMinutesJa(mins) {
+      const abs = Math.abs(Math.round(mins));
+      const h = Math.floor(abs / 60);
+      const m = abs % 60;
+      if (h > 0 && m > 0) return `${h}時間${m}分`;
+      if (h > 0) return `${h}時間`;
+      return `${m}分`;
+    }
+
+    function computeSegmentDuration(item) {
+      const dep = parseTimeMinutes(item.depTime);
+      const arr = parseTimeMinutes(item.arrTime);
+      if (dep === null || arr === null) return null;
+      if (arr >= dep) {
+        return { text: formatMinutesJa(arr - dep), isWarn: false };
+      }
+      if (item.category === `lodging` || (dep >= 18 * 60 && arr <= 11 * 60)) {
+        return { text: `翌日着 ${formatMinutesJa((arr + 1440) - dep)}`, isWarn: false };
+      }
+      return { text: `時刻要確認`, isWarn: true };
+    }
+
+    function computeTransferGap(prevItem, nextItem) {
+      const prevDep = parseTimeMinutes(prevItem.depTime);
+      const prevArr = parseTimeMinutes(prevItem.arrTime);
+      const nextDep = parseTimeMinutes(nextItem.depTime);
+      if (prevArr === null || nextDep === null) return null;
+      if (prevDep !== null && prevArr < prevDep && (prevItem.category === `lodging` || (prevDep >= 18 * 60 && prevArr <= 11 * 60))) {
+        return null;
+      }
+      const diff = nextDep - prevArr;
+      if (diff < 0) {
+        return { text: `時刻重複（-${formatMinutesJa(diff)}）`, isConflict: true };
+      }
+      if (diff === 0) {
+        return { text: `乗換・接続 0分`, isConflict: false };
+      }
+      return { text: `乗換・待機 ${formatMinutesJa(diff)}`, isConflict: false };
+    }
+
+    function sanitizeHttpUrl(raw) {
+      const s = String(raw || ``).trim();
+      if (!s) return ``;
+      if (/^https?:\/\//i.test(s)) return s;
+      return ``;
+    }
+
+    function applyTheme() {
+      const theme = VALID_THEMES.includes(appState.theme) ? appState.theme : `light`;
+      document.documentElement.setAttribute(`data-theme`, theme);
+      const btn = document.getElementById(`theme-toggle-btn`);
+      if (btn) {
+        if (theme === `dark`) {
+          btn.innerHTML = `<i data-lucide="sun" width="14" height="14" aria-hidden="true"></i> ライト`;
+        } else {
+          btn.innerHTML = `<i data-lucide="moon" width="14" height="14" aria-hidden="true"></i> ダーク`;
+        }
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = (appState.theme === `dark`) ? `light` : `dark`;
+      applyTheme();
+      refreshIcons();
+      persistState();
+    }
 
     function deepClone(obj) {
       return JSON.parse(JSON.stringify(obj));
@@ -1551,14 +2365,36 @@
       return { transit, lodging, food, other, total };
     }
 
-    function getTransportIcon(type) {
-      if (type === `rail`) return `train-front`;
-      if (type === `bus`) return `bus`;
-      if (type === `ferry`) return `ship`;
-      if (type === `plane`) return `plane`;
-      if (type === `lodging`) return `bed-double`;
-      if (type === `food`) return `utensils`;
-      return `map-pin`;
+    function getTransportLabel(type) {
+      if (type === `rail`) return `鉄道・地下鉄・特急`;
+      if (type === `bus`) return `高速バス・路線バス`;
+      if (type === `ferry`) return `フェリー`;
+      if (type === `plane`) return `飛行機`;
+      if (type === `lodging`) return `宿泊施設`;
+      if (type === `food`) return `食事・軽食`;
+      return `観光・立ち寄り`;
+    }
+
+    function getTransportSvg(type) {
+      if (type === `rail`) {
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/></svg>`;
+      }
+      if (type === `bus`) {
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="14" rx="2"/><path d="M4 11h16"/><path d="M7 18v3"/><path d="M17 18v3"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/><path d="M2 8h2"/><path d="M20 8h2"/></svg>`;
+      }
+      if (type === `ferry`) {
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4"/><path d="M8 7h8l1 5H7l1-5Z"/><path d="M3 13l9-2 9 2-2 6H5l-2-6Z"/><path d="M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></svg>`;
+      }
+      if (type === `plane`) {
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`;
+      }
+      if (type === `lodging`) {
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 16h20"/></svg>`;
+      }
+      if (type === `food`) {
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`;
+      }
+      return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`;
     }
 
     function getCategoryLabel(cat) {
@@ -1603,9 +2439,6 @@
 
       if (deleteBtn) {
         deleteBtn.disabled = appState.plans.length <= 1;
-        deleteBtn.dataset.armed = `false`;
-        deleteBtn.innerHTML = `<i data-lucide="trash-2" width="14" height="14" aria-hidden="true"></i> 選択中プラン削除`;
-        deleteBtn.className = `btn btn-danger-ghost btn-sm`;
       }
 
       syncPlanSelectOptions();
@@ -1615,6 +2448,7 @@
       const baseSel = document.getElementById(`new-plan-base`);
       const srcSel = document.getElementById(`copy-source-plan`);
       const tgtSel = document.getElementById(`copy-target-plan`);
+      const scopeSel = document.getElementById(`copy-scope`);
 
       if (baseSel) {
         let baseOpts = `<option value="empty">空のプランから作成</option>`;
@@ -1636,6 +2470,95 @@
         srcSel.value = appState.activePlanId;
         const other = appState.plans.find(function (p) { return p.id !== appState.activePlanId; });
         if (other) tgtSel.value = other.id;
+      }
+
+      if (scopeSel) {
+        const count = getDayCount();
+        const prevVal = scopeSel.value || `all`;
+        let scopeHtml = `<option value="all">全日程（Day 1〜Day ${count}）</option>`;
+        for (let d = 1; d <= count; d++) {
+          const meta = getDayMeta(d);
+          scopeHtml += `<option value="${d}">Day ${d}（${escapeHtml(meta.date)}）のみ</option>`;
+        }
+        scopeSel.innerHTML = scopeHtml;
+        if (prevVal === `all` || (Number(prevVal) >= 1 && Number(prevVal) <= count)) {
+          scopeSel.value = prevVal;
+        }
+      }
+    }
+
+    function renderPlanComparison() {
+      const container = document.getElementById(`plan-compare-container`);
+      if (!container) return;
+      const activePlan = getActivePlan();
+      const activeTotal = activePlan ? computePlanTotals(activePlan).total : 0;
+
+      if (appState.plans.length < 2) {
+        container.innerHTML = `<div class="empty-state"><span>プランが1件のみです。「新規プラン作成」から比較したい別プランを作成すると、費目別の金額差を一覧比較できます。</span></div>`;
+        return;
+      }
+
+      let rows = ``;
+      for (let i = 0; i < appState.plans.length; i++) {
+        const p = appState.plans[i];
+        const t = computePlanTotals(p);
+        const isCurrent = p.id === appState.activePlanId;
+        const diff = t.total - activeTotal;
+        let diffHtml = `<span class="diff-zero">基準</span>`;
+        if (!isCurrent) {
+          if (diff > 0) diffHtml = `<span class="diff-pos">+${formatYen(diff)}</span>`;
+          else if (diff < 0) diffHtml = `<span class="diff-neg">-${formatYen(Math.abs(diff))}</span>`;
+          else diffHtml = `<span class="diff-zero">±¥0</span>`;
+        }
+        rows += `<tr class="${isCurrent ? `is-current-plan` : ``}">
+          <td><button type="button" class="res-copy-btn" onclick="switchPlan('${escapeHtml(p.id)}')">${escapeHtml(p.name)}</button>${isCurrent ? ` (選択中)` : ``}</td>
+          <td class="compare-mono">${p.items.length}件</td>
+          <td class="compare-mono">${formatYen(t.transit)}</td>
+          <td class="compare-mono">${formatYen(t.lodging)}</td>
+          <td class="compare-mono">${formatYen(t.food + t.other)}</td>
+          <td class="compare-mono"><strong>${formatYen(t.total)}</strong></td>
+          <td class="compare-mono">${diffHtml}</td>
+        </tr>`;
+      }
+
+      container.innerHTML = `<table class="compare-table" aria-label="プラン予算比較表">
+        <thead>
+          <tr>
+            <th>プラン名</th>
+            <th>区間数</th>
+            <th>交通費</th>
+            <th>宿泊費</th>
+            <th>食費・観光等</th>
+            <th>合計金額</th>
+            <th>選択中との差額</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+    }
+
+    function renderTripScheduleControls() {
+      const startInput = document.getElementById(`trip-start-date`);
+      const countSel = document.getElementById(`trip-day-count`);
+      const jumpEl = document.getElementById(`day-jump-links`);
+      const count = getDayCount();
+
+      if (startInput && startInput.value !== (appState.tripStartDate || ``)) {
+        startInput.value = appState.tripStartDate || ``;
+      }
+      if (countSel) {
+        countSel.value = String(count);
+      }
+
+      if (jumpEl) {
+        const currentFilter = appState.activeDayFilter;
+        let html = `<button type="button" class="day-pill ${currentFilter === `all` ? `is-active` : ``}" onclick="setDayFilter('all')">全日程</button>`;
+        for (let d = 1; d <= count; d++) {
+          const meta = getDayMeta(d);
+          const isAct = Number(currentFilter) === d;
+          html += `<button type="button" class="day-pill ${isAct ? `is-active` : ``}" onclick="setDayFilter(${d})">Day ${d}${appState.tripStartDate ? ` · ${escapeHtml(meta.date)}` : ``}</button>`;
+        }
+        jumpEl.innerHTML = html;
       }
     }
 
@@ -1703,8 +2626,8 @@
           <div class="field">
             <label class="field-label" for="ed-day">日程</label>
             <select id="ed-day" class="select">
-              ${DAY_META.map(function (d) {
-                return `<option value="${d.day}" ${Number(item.day) === d.day ? `selected` : ``}>Day ${d.day} (${d.date})</option>`;
+              ${getDayMetaList().map(function (d) {
+                return `<option value="${d.day}" ${Number(item.day) === d.day ? `selected` : ``}>Day ${d.day} (${escapeHtml(d.date)})</option>`;
               }).join(``)}
             </select>
           </div>
@@ -1780,28 +2703,51 @@
       const plan = getActivePlan();
       if (!plan) return;
 
+      const allDays = getDayMetaList();
+      const dayFilter = appState.activeDayFilter;
+      const visibleDays = dayFilter === `all`
+        ? allDays
+        : allDays.filter(function (d) { return d.day === Number(dayFilter); });
+
       let html = ``;
-      for (let dIdx = 0; dIdx < DAY_META.length; dIdx++) {
-        const meta = DAY_META[dIdx];
+      for (let dIdx = 0; dIdx < visibleDays.length; dIdx++) {
+        const meta = visibleDays[dIdx];
         const dayItems = plan.items.filter(function (it) { return Number(it.day) === meta.day; });
+        const isCollapsed = Boolean(appState.collapsedDays && appState.collapsedDays[String(meta.day)]) && dayFilter === `all`;
         let daySum = 0;
         for (let i = 0; i < dayItems.length; i++) {
           daySum += Number(dayItems[i].cost) || 0;
         }
 
-        html += `<article class="day-block" id="day-block-${meta.day}">
+        const titleHtml = (editingDayTitle === meta.day)
+          ? `<input type="text" id="day-title-input-${meta.day}" class="day-title-edit-input" value="${escapeHtml(meta.title)}" onkeydown="handleDayTitleKeydown(event, ${meta.day})">
+             <button type="button" class="btn btn-primary btn-sm" onclick="saveDayTitle(${meta.day})">保存</button>
+             <button type="button" class="btn btn-ghost btn-sm" onclick="cancelEditDayTitle()">取消</button>`
+          : `<span class="day-route-label">${escapeHtml(meta.title)}</span>`;
+
+        html += `<article class="day-block ${isCollapsed ? `is-collapsed` : ``}" id="day-block-${meta.day}">
           <div class="day-header">
             <div class="day-title-group">
+              ${dayFilter === `all` ? `<button type="button" class="day-collapse-btn" aria-expanded="${isCollapsed ? `false` : `true`}" aria-label="Day ${meta.day} を${isCollapsed ? `展開` : `折りたたむ`}" onclick="toggleDayCollapse(${meta.day})">
+                <svg class="day-chevron-svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 6 8 10.5 12.5 6"></polyline></svg>
+              </button>` : ``}
               <span class="day-badge">DAY ${meta.day}</span>
               <span class="day-date">${escapeHtml(meta.date)}</span>
-              <span class="day-route-label">${escapeHtml(meta.title)}</span>
+              ${titleHtml}
             </div>
             <div class="day-header-right">
-              <span class="day-subtotal">小計 ${formatYen(daySum)}</span>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openAddSegment(${meta.day}, ${dayItems.length})">
-                <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i>
-                Day ${meta.day}に追加
-              </button>
+              <span class="day-subtotal">${formatYen(daySum)}</span>
+              <div class="day-header-actions">
+                ${dayItems.length >= 2 ? `<button type="button" class="btn btn-ghost btn-sm" title="発時刻の早い順に並べ替え" onclick="sortDayByTime(${meta.day})">
+                  <i data-lucide="arrow-up-down" width="14" height="14" aria-hidden="true"></i>
+                  時刻順
+                </button>` : ``}
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openAddSegment(${meta.day}, ${dayItems.length})">
+                  <i data-lucide="plus" width="14" height="14" aria-hidden="true"></i>
+                  Day ${meta.day}に追加
+                </button>
+                ${editingDayTitle !== meta.day ? `<button type="button" class="btn btn-day-rename" title="Day ${meta.day} の名称を変更" onclick="startEditDayTitle(${meta.day})">名称変更</button>` : ``}
+              </div>
             </div>
           </div>
           <div class="segment-list">`;
@@ -1833,12 +2779,15 @@
               html += renderInlineEditorHtml(activeEditor);
             } else {
               const catCls = getCategoryClass(item.category);
-              const iconName = getTransportIcon(item.transport);
+              const transportSvg = getTransportSvg(item.transport);
+              const transportLabel = getTransportLabel(item.transport);
               const statusTag = item.status === `tbd`
                 ? `<span class="tag tag-tbd">未定・要決定</span>`
                 : (item.status === `alt` ? `<span class="tag tag-alt">予備・条件分岐</span>` : ``);
 
               const catTagCls = item.category === `lodging` ? `tag-lodging` : (item.category === `food` ? `tag-food` : ``);
+              const dur = computeSegmentDuration(item);
+              const durHtml = dur ? `<span class="seg-duration ${dur.isWarn ? `is-warn` : ``}">${escapeHtml(dur.text)}</span>` : ``;
 
               html += `<div class="segment-row ${item.status === `tbd` ? `is-tbd` : ``}">
                 <div class="seg-times">
@@ -1852,27 +2801,50 @@
                 </div>
                 <div class="seg-body">
                   <div class="seg-route-line">
-                    <span class="seg-icon-badge ${catCls}">
-                      <i data-lucide="${iconName}" width="16" height="16" aria-hidden="true"></i>
+                    <span class="seg-icon-badge ${catCls}" title="${escapeHtml(transportLabel)}">
+                      ${transportSvg}
                     </span>
                     <span class="seg-title">${escapeHtml(item.from)}</span>
                     ${item.to ? `<span class="seg-arrow">→</span><span class="seg-title">${escapeHtml(item.to)}</span>` : ``}
+                    ${durHtml}
                     ${statusTag}
                   </div>
-                  <div class="seg-meta-row">
-                    <span class="tag ${catTagCls}">${getCategoryLabel(item.category)}</span>
-                    <span class="seg-detail">${escapeHtml(item.detail)}</span>
-                  </div>
+                  ${item.detail ? `<div class="seg-meta-row"><span class="seg-detail">${escapeHtml(item.detail)}</span></div>` : ``}
                   ${item.memo ? `<p class="seg-memo">${escapeHtml(item.memo)}</p>` : ``}
                 </div>
                 <div class="seg-right">
-                  <span class="seg-cost">${formatYen(item.cost)}</span>
+                  <div class="seg-cost-group">
+                    <span class="tag ${catTagCls}">${getCategoryLabel(item.category)}</span>
+                    <span class="seg-cost">${formatYen(item.cost)}</span>
+                  </div>
                   <div class="seg-actions">
+                    <button type="button" class="btn btn-ghost btn-icon-sm" title="1つ上へ移動" aria-label="1つ上へ移動" ${i === 0 ? `disabled` : ``} onclick="moveSegment('${escapeHtml(item.id)}', -1)">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="13" x2="8" y2="3.5"></line><polyline points="4 7.5 8 3.5 12 7.5"></polyline></svg>
+                    </button>
+                    <button type="button" class="btn btn-ghost btn-icon-sm" title="1つ下へ移動" aria-label="1つ下へ移動" ${i === dayItems.length - 1 ? `disabled` : ``} onclick="moveSegment('${escapeHtml(item.id)}', 1)">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="3" x2="8" y2="12.5"></line><polyline points="4 8.5 8 12.5 12 8.5"></polyline></svg>
+                    </button>
                     <button type="button" class="btn btn-ghost btn-sm" onclick="openEditSegment('${escapeHtml(item.id)}')">編集</button>
                     <button type="button" class="btn btn-danger-ghost btn-sm" onclick="handleDeleteSegment(this, '${escapeHtml(item.id)}')">削除</button>
                   </div>
                 </div>
               </div>`;
+            }
+
+            if (i < dayItems.length - 1) {
+              const gap = computeTransferGap(item, dayItems[i + 1]);
+              if (gap) {
+                html += `<div class="transfer-gap-row">
+                  <div></div>
+                  <div class="insert-rail-spacer"><div class="insert-rail-dot"></div></div>
+                  <div>
+                    <span class="transfer-gap-pill ${gap.isConflict ? `is-conflict` : ``}">
+                      <i data-lucide="${gap.isConflict ? `circle-alert` : `clock`}" width="13" height="13" aria-hidden="true"></i>
+                      ${escapeHtml(gap.text)}
+                    </span>
+                  </div>
+                </div>`;
+              }
             }
 
             html += `<div class="insert-slot">
@@ -1942,19 +2914,51 @@
         progEl.textContent = `要手配完了 ${doneCount} / ${targetCount} 件（全${items.length}件）`;
       }
 
+      const activeResFilter = appState.resFilter || `all`;
+      const rfAll = document.getElementById(`res-filter-all`);
+      const rfPend = document.getElementById(`res-filter-pending`);
+      const rfUrg = document.getElementById(`res-filter-urgent`);
+      const rfDone = document.getElementById(`res-filter-done`);
+      if (rfAll) rfAll.classList.toggle(`is-active`, activeResFilter === `all`);
+      if (rfPend) rfPend.classList.toggle(`is-active`, activeResFilter === `pending`);
+      if (rfUrg) rfUrg.classList.toggle(`is-active`, activeResFilter === `urgent`);
+      if (rfDone) rfDone.classList.toggle(`is-active`, activeResFilter === `done`);
+
+      const filtered = items.filter(function (r) {
+        if (activeResFilter === `pending`) return r.status === `未予約` || r.status === `検討中` || r.status === `予約待機`;
+        if (activeResFilter === `urgent`) return r.priority === `urgent`;
+        if (activeResFilter === `done`) return r.status === `予約済` || r.status === `決済済`;
+        return true;
+      });
+
       if (items.length === 0) {
         listEl.innerHTML = `<div class="empty-state"><span>予約項目がありません。「予約を追加」から登録できます。</span></div>`;
         updateViewNavBadges();
         return;
       }
 
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state"><span>選択中のフィルタ条件に一致する予約項目がありません。</span></div>`;
+        updateViewNavBadges();
+        return;
+      }
+
       const statuses = [`未予約`, `検討中`, `予約待機`, `予約済`, `決済済`, `予約不要`];
       let html = ``;
-      for (let i = 0; i < items.length; i++) {
-        const r = items[i];
+      for (let i = 0; i < filtered.length; i++) {
+        const r = filtered[i];
         const prio = getPriorityMeta(r.priority);
         const stCls = getResStatusClass(r.status);
         const selId = `res-sel-${escapeHtml(r.id)}`;
+        const safeUrl = sanitizeHttpUrl(r.url);
+        const hasCode = Boolean(r.code && String(r.code).trim());
+        let extrasHtml = ``;
+        if (hasCode || safeUrl) {
+          extrasHtml = `<div class="res-extras">
+            ${hasCode ? `<span class="res-code-pill">予約番号: <strong>${escapeHtml(r.code)}</strong> <button type="button" class="res-copy-btn" onclick="copyReservationCode('${escapeHtml(r.id)}', this)"><i data-lucide="copy" width="12" height="12" aria-hidden="true"></i> コピー</button></span>` : ``}
+            ${safeUrl ? `<a class="res-url-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link" width="13" height="13" aria-hidden="true"></i> 予約・確認ページを開く</a>` : ``}
+          </div>`;
+        }
 
         html += `<div class="res-card ${stCls}">
           <div class="res-top">
@@ -1964,6 +2968,7 @@
             </div>
             <span class="res-priority ${prio.cls}">${prio.label}</span>
           </div>
+          ${extrasHtml}
           ${r.note ? `<p class="res-note">${escapeHtml(r.note)}</p>` : ``}
           <div class="res-controls">
             <div class="field">
@@ -1981,6 +2986,16 @@
       }
       listEl.innerHTML = html;
       updateViewNavBadges();
+    }
+
+    function getPackDueBadgeHtml(item) {
+      if (item.checked || !item.procurementDate) return ``;
+      const due = new Date(item.procurementDate);
+      if (isNaN(due.getTime())) return ``;
+      const diffMs = due.getTime() - Date.now();
+      if (diffMs < 0) return `<span class="tag tag-overdue">期限超過</span>`;
+      if (diffMs <= 48 * 60 * 60 * 1000) return `<span class="tag tag-soon">まもなく期限</span>`;
+      return ``;
     }
 
     function renderPackingList() {
@@ -2001,14 +3016,18 @@
       const fAll = document.getElementById(`pack-filter-all`);
       const fPend = document.getElementById(`pack-filter-pending`);
       const fDate = document.getElementById(`pack-filter-dated`);
+      const catSel = document.getElementById(`pack-cat-filter`);
       const activeFilter = appState.packFilter || `all`;
+      const activeCat = appState.packCategoryFilter || `all`;
       if (fAll) fAll.classList.toggle(`is-active`, activeFilter === `all`);
       if (fPend) fPend.classList.toggle(`is-active`, activeFilter === `pending`);
       if (fDate) fDate.classList.toggle(`is-active`, activeFilter === `dated`);
+      if (catSel) catSel.value = activeCat;
 
       const filtered = allItems.filter(function (item) {
-        if (activeFilter === `pending`) return !item.checked;
-        if (activeFilter === `dated`) return Boolean(item.procurementDate);
+        if (activeFilter === `pending` && item.checked) return false;
+        if (activeFilter === `dated` && !item.procurementDate) return false;
+        if (activeCat !== `all` && item.category !== activeCat) return false;
         return true;
       });
 
@@ -2023,6 +3042,7 @@
         const p = filtered[i];
         const chkId = `pack-chk-${escapeHtml(p.id)}`;
         const dtId = `pack-dt-${escapeHtml(p.id)}`;
+        const dueBadge = getPackDueBadgeHtml(p);
         html += `<div class="pack-item ${p.checked ? `is-checked` : ``}">
           <div class="pack-top">
             <label class="pack-checkbox-wrap" for="${chkId}" aria-label="${escapeHtml(p.name)} をチェック">
@@ -2032,6 +3052,7 @@
               <div class="pack-title-row">
                 <span class="pack-name">${escapeHtml(p.name)}</span>
                 <span class="pack-cat">${escapeHtml(p.category)}</span>
+                ${dueBadge}
               </div>
               ${p.memo ? `<p class="pack-memo">${escapeHtml(p.memo)}</p>` : ``}
             </div>
@@ -2121,9 +3142,12 @@
     }
 
     function renderAll() {
+      applyTheme();
       renderActiveView();
       renderPlanBar();
+      if (activePlanDrawer === `compare`) renderPlanComparison();
       renderBudgetSummary();
+      renderTripScheduleControls();
       renderTimeline();
       renderTripNote();
       renderReservations();
@@ -2142,10 +3166,14 @@
 
     function togglePlanDrawer(mode) {
       const createEl = document.getElementById(`drawer-create-plan`);
+      const renameEl = document.getElementById(`drawer-rename-plan`);
       const copyEl = document.getElementById(`drawer-copy-plan`);
+      const compareEl = document.getElementById(`drawer-compare-plan`);
       const createMsg = document.getElementById(`create-plan-msg`);
+      const renameMsg = document.getElementById(`rename-plan-msg`);
       const copyMsg = document.getElementById(`copy-plan-msg`);
       if (createMsg) createMsg.classList.add(`is-hidden`);
+      if (renameMsg) renameMsg.classList.add(`is-hidden`);
       if (copyMsg) copyMsg.classList.add(`is-hidden`);
 
       if (mode === `none` || activePlanDrawer === mode) {
@@ -2155,8 +3183,42 @@
       }
 
       if (createEl) createEl.classList.toggle(`is-hidden`, activePlanDrawer !== `create`);
+      if (renameEl) renameEl.classList.toggle(`is-hidden`, activePlanDrawer !== `rename`);
       if (copyEl) copyEl.classList.toggle(`is-hidden`, activePlanDrawer !== `copy`);
+      if (compareEl) compareEl.classList.toggle(`is-hidden`, activePlanDrawer !== `compare`);
+
+      if (activePlanDrawer === `rename`) {
+        const renameInput = document.getElementById(`rename-plan-input`);
+        const activePlan = getActivePlan();
+        if (renameInput && activePlan) {
+          renameInput.value = activePlan.name;
+          renameInput.focus();
+        }
+      } else if (activePlanDrawer === `compare`) {
+        renderPlanComparison();
+      }
       syncPlanSelectOptions();
+    }
+
+    function executeRenamePlan() {
+      const input = document.getElementById(`rename-plan-input`);
+      const msgEl = document.getElementById(`rename-plan-msg`);
+      const plan = getActivePlan();
+      if (!input || !plan) return;
+      const newName = input.value.trim();
+      if (!newName) {
+        if (msgEl) {
+          msgEl.textContent = `新しいプラン名を入力してください。`;
+          msgEl.classList.remove(`is-hidden`);
+        }
+        return;
+      }
+      plan.name = newName;
+      activePlanDrawer = `none`;
+      const renameEl = document.getElementById(`drawer-rename-plan`);
+      if (renameEl) renameEl.classList.add(`is-hidden`);
+      renderAll();
+      persistState();
     }
 
     function createNewPlan() {
@@ -2250,22 +3312,284 @@
       persistState();
     }
 
+    /* --- Confirmation Modal --- */
+    let pendingConfirmAction = null;
+    let confirmModalTrigger = null;
+
+    function openConfirmModal(options) {
+      const modal = document.getElementById(`confirm-modal`);
+      const titleEl = document.getElementById(`confirm-modal-title`);
+      const descEl = document.getElementById(`confirm-modal-desc`);
+      const okBtn = document.getElementById(`confirm-ok-btn`);
+      const cancelBtn = document.getElementById(`confirm-cancel-btn`);
+      const iconSlot = document.getElementById(`confirm-modal-icon`);
+      if (!modal) return;
+
+      confirmModalTrigger = document.activeElement;
+      pendingConfirmAction = options.onConfirm || null;
+
+      if (titleEl) titleEl.textContent = options.title || `確認`;
+      if (descEl) descEl.textContent = options.message || ``;
+      if (okBtn) okBtn.textContent = options.confirmLabel || `はい`;
+      if (iconSlot) {
+        const iconName = options.icon || `trash-2`;
+        iconSlot.innerHTML = `<i data-lucide="${iconName}" width="18" height="18" class="modal-warn-icon" aria-hidden="true"></i>`;
+      }
+
+      modal.classList.remove(`is-hidden`);
+      refreshIcons();
+      if (cancelBtn) cancelBtn.focus();
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById(`confirm-modal`);
+      pendingConfirmAction = null;
+      if (modal) modal.classList.add(`is-hidden`);
+      if (confirmModalTrigger && typeof confirmModalTrigger.focus === `function` && document.contains(confirmModalTrigger)) {
+        confirmModalTrigger.focus();
+      }
+      confirmModalTrigger = null;
+    }
+
+    function handleConfirmBackdropClick(event) {
+      if (event.target === event.currentTarget) {
+        closeConfirmModal();
+      }
+    }
+
+    function executeConfirmModal() {
+      const action = pendingConfirmAction;
+      pendingConfirmAction = null;
+      const modal = document.getElementById(`confirm-modal`);
+      if (modal) modal.classList.add(`is-hidden`);
+      confirmModalTrigger = null;
+      if (typeof action === `function`) {
+        action();
+      }
+    }
+
+    document.addEventListener(`keydown`, function (e) {
+      if (e.key === `Escape` && pendingConfirmAction) {
+        closeConfirmModal();
+      }
+    });
+
     function handleDeleteActivePlan(btn) {
       if (appState.plans.length <= 1) return;
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.className = `btn btn-danger-armed btn-sm`;
-        btn.textContent = `もう一度クリックで削除確定`;
-        return;
+      const plan = getActivePlan();
+      if (!plan) return;
+      const itemCount = Array.isArray(plan.items) ? plan.items.length : 0;
+      openConfirmModal({
+        title: `プランの削除`,
+        message: `選択中のプラン「${plan.name}」を削除しますか？\nこのプランに登録されている予定（${itemCount}件）も削除されます。`,
+        confirmLabel: `はい（削除する）`,
+        icon: `trash-2`,
+        onConfirm: function () {
+          const idx = appState.plans.findIndex(function (p) { return p.id === appState.activePlanId; });
+          if (idx >= 0) {
+            appState.plans.splice(idx, 1);
+            appState.activePlanId = appState.plans[0].id;
+            activeEditor = null;
+            renderAll();
+            persistState();
+          }
+        }
+      });
+    }
+
+    /* --- Schedule Settings, Day Filter, Collapse & Day Title Handlers --- */
+    function updateTripStartDate(val) {
+      appState.tripStartDate = val || ``;
+      renderTripScheduleControls();
+      syncPlanSelectOptions();
+      renderTimeline();
+      refreshIcons();
+      persistState();
+    }
+
+    function handleDayCountChange(selectEl) {
+      const newCount = Math.min(14, Math.max(1, parseInt(selectEl.value, 10) || 6));
+      const oldCount = getDayCount();
+      if (newCount === oldCount) return;
+
+      if (newCount < oldCount) {
+        let affectedCount = 0;
+        for (let i = 0; i < appState.plans.length; i++) {
+          const items = appState.plans[i].items || [];
+          for (let j = 0; j < items.length; j++) {
+            if (Number(items[j].day) > newCount) affectedCount++;
+          }
+        }
+        if (affectedCount > 0) {
+          selectEl.value = String(oldCount);
+          openConfirmModal({
+            title: `旅行日数の短縮`,
+            message: `Day ${newCount + 1} 以降に登録されている予定が全プラン合計で ${affectedCount} 件あります。\n日数を ${newCount} 日間に変更すると、それらの予定は削除されます。実行しますか？`,
+            confirmLabel: `はい（変更する）`,
+            icon: `trash-2`,
+            onConfirm: function () {
+              appState.dayCount = newCount;
+              for (let i = 0; i < appState.plans.length; i++) {
+                appState.plans[i].items = (appState.plans[i].items || []).filter(function (it) {
+                  return Number(it.day) <= newCount;
+                });
+              }
+              if (appState.activeDayFilter !== `all` && Number(appState.activeDayFilter) > newCount) {
+                appState.activeDayFilter = `all`;
+              }
+              activeEditor = null;
+              renderAll();
+              persistState();
+            }
+          });
+          return;
+        }
       }
-      const idx = appState.plans.findIndex(function (p) { return p.id === appState.activePlanId; });
-      if (idx >= 0) {
-        appState.plans.splice(idx, 1);
-        appState.activePlanId = appState.plans[0].id;
-        activeEditor = null;
-        renderAll();
-        persistState();
+
+      appState.dayCount = newCount;
+      if (appState.activeDayFilter !== `all` && Number(appState.activeDayFilter) > newCount) {
+        appState.activeDayFilter = `all`;
       }
+      renderAll();
+      persistState();
+    }
+
+    function setDayFilter(val) {
+      appState.activeDayFilter = val === `all` ? `all` : Number(val);
+      renderTripScheduleControls();
+      renderTimeline();
+      refreshIcons();
+      persistState();
+    }
+
+    function toggleDayCollapse(dayNum) {
+      if (!appState.collapsedDays) appState.collapsedDays = {};
+      const key = String(dayNum);
+      appState.collapsedDays[key] = !appState.collapsedDays[key];
+      renderTimeline();
+      refreshIcons();
+      persistState();
+    }
+
+    function setAllDaysCollapsed(collapsed) {
+      if (!appState.collapsedDays) appState.collapsedDays = {};
+      const count = getDayCount();
+      for (let d = 1; d <= count; d++) {
+        appState.collapsedDays[String(d)] = Boolean(collapsed);
+      }
+      if (appState.activeDayFilter !== `all` && collapsed) {
+        appState.activeDayFilter = `all`;
+        renderTripScheduleControls();
+      }
+      renderTimeline();
+      refreshIcons();
+      persistState();
+    }
+
+    function startEditDayTitle(dayNum) {
+      editingDayTitle = dayNum;
+      renderTimeline();
+      refreshIcons();
+      const input = document.getElementById(`day-title-input-${dayNum}`);
+      if (input) {
+        input.focus();
+        input.select();
+      }
+    }
+
+    function cancelEditDayTitle() {
+      editingDayTitle = null;
+      renderTimeline();
+      refreshIcons();
+    }
+
+    function saveDayTitle(dayNum) {
+      const input = document.getElementById(`day-title-input-${dayNum}`);
+      if (!appState.dayTitles) appState.dayTitles = {};
+      const val = input ? input.value.trim() : ``;
+      if (val) {
+        appState.dayTitles[String(dayNum)] = val;
+      } else {
+        delete appState.dayTitles[String(dayNum)];
+      }
+      editingDayTitle = null;
+      renderTimeline();
+      refreshIcons();
+      persistState();
+    }
+
+    function handleDayTitleKeydown(event, dayNum) {
+      if (event.key === `Enter`) {
+        event.preventDefault();
+        saveDayTitle(dayNum);
+      } else if (event.key === `Escape`) {
+        event.preventDefault();
+        cancelEditDayTitle();
+      }
+    }
+
+    function openAddSegmentFromToolbar() {
+      const targetDay = appState.activeDayFilter === `all` ? 1 : Number(appState.activeDayFilter);
+      if (appState.collapsedDays && appState.collapsedDays[String(targetDay)]) {
+        appState.collapsedDays[String(targetDay)] = false;
+      }
+      openAddSegment(targetDay, 0);
+    }
+
+    function rebuildPlanItemsInDayOrder(plan, targetDay, updatedDayItems) {
+      const count = getDayCount();
+      const rebuilt = [];
+      for (let d = 1; d <= count; d++) {
+        if (d === targetDay) {
+          for (let k = 0; k < updatedDayItems.length; k++) rebuilt.push(updatedDayItems[k]);
+        } else {
+          for (let k = 0; k < plan.items.length; k++) {
+            if (Number(plan.items[k].day) === d) rebuilt.push(plan.items[k]);
+          }
+        }
+      }
+      plan.items = rebuilt;
+    }
+
+    function moveSegment(itemId, delta) {
+      const plan = getActivePlan();
+      if (!plan) return;
+      const target = plan.items.find(function (it) { return it.id === itemId; });
+      if (!target) return;
+      const dayNum = Number(target.day);
+      const dayItems = plan.items.filter(function (it) { return Number(it.day) === dayNum; });
+      const idx = dayItems.findIndex(function (it) { return it.id === itemId; });
+      const nextIdx = idx + delta;
+      if (idx < 0 || nextIdx < 0 || nextIdx >= dayItems.length) return;
+      const tmp = dayItems[idx];
+      dayItems[idx] = dayItems[nextIdx];
+      dayItems[nextIdx] = tmp;
+      rebuildPlanItemsInDayOrder(plan, dayNum, dayItems);
+      renderTimeline();
+      refreshIcons();
+      persistState();
+    }
+
+    function sortDayByTime(dayNum) {
+      const plan = getActivePlan();
+      if (!plan) return;
+      const dayItems = plan.items
+        .filter(function (it) { return Number(it.day) === Number(dayNum); })
+        .map(function (it, idx) { return { item: it, idx: idx, mins: parseTimeMinutes(it.depTime) }; });
+
+      dayItems.sort(function (a, b) {
+        if (a.mins === null && b.mins === null) return a.idx - b.idx;
+        if (a.mins === null) return 1;
+        if (b.mins === null) return -1;
+        if (a.mins !== b.mins) return a.mins - b.mins;
+        return a.idx - b.idx;
+      });
+
+      const sorted = dayItems.map(function (x) { return x.item; });
+      rebuildPlanItemsInDayOrder(plan, Number(dayNum), sorted);
+      renderTimeline();
+      refreshIcons();
+      persistState();
     }
 
     /* --- Timeline Segment Editor Handlers --- */
@@ -2277,6 +3601,9 @@
     }
 
     function openAddSegment(dayNum, insertIndex) {
+      if (appState.collapsedDays && appState.collapsedDays[String(dayNum)]) {
+        appState.collapsedDays[String(dayNum)] = false;
+      }
       activeEditor = {
         mode: `insert`,
         day: Number(dayNum),
@@ -2355,23 +3682,10 @@
       } else {
         // Insert at exact position within the target day
         const targetDay = newObj.day;
-        const otherItems = plan.items.filter(function (x) { return Number(x.day) !== targetDay; });
         const sameDayItems = plan.items.filter(function (x) { return Number(x.day) === targetDay; });
         const pos = Math.min(Math.max(0, activeEditor.insertIndex), sameDayItems.length);
         sameDayItems.splice(pos, 0, newObj);
-
-        // Rebuild plan.items keeping Day order cleanly
-        const rebuilt = [];
-        for (let d = 1; d <= 6; d++) {
-          if (d === targetDay) {
-            for (let k = 0; k < sameDayItems.length; k++) rebuilt.push(sameDayItems[k]);
-          } else {
-            for (let k = 0; k < otherItems.length; k++) {
-              if (Number(otherItems[k].day) === d) rebuilt.push(otherItems[k]);
-            }
-          }
-        }
-        plan.items = rebuilt;
+        rebuildPlanItemsInDayOrder(plan, targetDay, sameDayItems);
       }
 
       activeEditor = null;
@@ -2380,18 +3694,27 @@
     }
 
     function handleDeleteSegment(btn, itemId) {
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.className = `btn btn-danger-armed btn-sm`;
-        btn.textContent = `確定`;
-        return;
-      }
       const plan = getActivePlan();
       if (!plan) return;
-      plan.items = plan.items.filter(function (it) { return it.id !== itemId; });
-      if (activeEditor && activeEditor.itemId === itemId) activeEditor = null;
-      renderAll();
-      persistState();
+      const target = plan.items.find(function (it) { return it.id === itemId; });
+      const label = target
+        ? (target.to ? `${target.from} → ${target.to}` : target.from)
+        : `この予定`;
+      const dayPrefix = target ? `Day ${target.day} の` : ``;
+      openConfirmModal({
+        title: `予定の削除`,
+        message: `${dayPrefix}予定「${label}」を削除しますか？`,
+        confirmLabel: `はい（削除する）`,
+        icon: `trash-2`,
+        onConfirm: function () {
+          const activePlan = getActivePlan();
+          if (!activePlan) return;
+          activePlan.items = activePlan.items.filter(function (it) { return it.id !== itemId; });
+          if (activeEditor && activeEditor.itemId === itemId) activeEditor = null;
+          renderAll();
+          persistState();
+        }
+      });
     }
 
     /* --- Reservation Handlers --- */
@@ -2410,11 +3733,15 @@
       const d = document.getElementById(`res-deadline-input`);
       const p = document.getElementById(`res-priority-input`);
       const s = document.getElementById(`res-status-input`);
+      const c = document.getElementById(`res-code-input`);
+      const u = document.getElementById(`res-url-input`);
       const n = document.getElementById(`res-note-input`);
       if (t) t.value = ``;
       if (d) d.value = ``;
       if (p) p.value = `soon`;
       if (s) s.value = `未予約`;
+      if (c) c.value = ``;
+      if (u) u.value = ``;
       if (n) n.value = ``;
       formEl.classList.remove(`is-hidden`);
     }
@@ -2433,12 +3760,16 @@
       const d = document.getElementById(`res-deadline-input`);
       const p = document.getElementById(`res-priority-input`);
       const s = document.getElementById(`res-status-input`);
+      const c = document.getElementById(`res-code-input`);
+      const u = document.getElementById(`res-url-input`);
       const n = document.getElementById(`res-note-input`);
       if (idEl) idEl.value = item.id;
       if (t) t.value = item.title;
       if (d) d.value = item.deadline;
       if (p) p.value = item.priority;
       if (s) s.value = item.status;
+      if (c) c.value = item.code || ``;
+      if (u) u.value = item.url || ``;
       if (n) n.value = item.note;
       if (formEl) formEl.classList.remove(`is-hidden`);
     }
@@ -2449,6 +3780,8 @@
       const d = document.getElementById(`res-deadline-input`);
       const p = document.getElementById(`res-priority-input`);
       const s = document.getElementById(`res-status-input`);
+      const c = document.getElementById(`res-code-input`);
+      const u = document.getElementById(`res-url-input`);
       const n = document.getElementById(`res-note-input`);
       const msgEl = document.getElementById(`res-form-msg`);
 
@@ -2461,6 +3794,15 @@
         return;
       }
 
+      const rawUrl = u ? u.value.trim() : ``;
+      if (rawUrl && !sanitizeHttpUrl(rawUrl)) {
+        if (msgEl) {
+          msgEl.textContent = `URLは http:// または https:// で始まる形式で入力してください。`;
+          msgEl.classList.remove(`is-hidden`);
+        }
+        return;
+      }
+
       const editId = idEl ? idEl.value : ``;
       const obj = {
         id: editId || genId(`res`),
@@ -2468,6 +3810,8 @@
         deadline: d ? d.value.trim() : ``,
         priority: p ? p.value : `soon`,
         status: s ? s.value : `未予約`,
+        code: c ? c.value.trim() : ``,
+        url: rawUrl,
         note: n ? n.value.trim() : ``
       };
 
@@ -2483,6 +3827,49 @@
       persistState();
     }
 
+    function setResFilter(filterKey) {
+      appState.resFilter = filterKey;
+      renderReservations();
+      refreshIcons();
+      persistState();
+    }
+
+    function copyReservationCode(resId, btn) {
+      const item = appState.reservations.find(function (r) { return r.id === resId; });
+      if (!item || !item.code) return;
+      const text = String(item.code);
+      const showCopied = function () {
+        if (!btn) return;
+        const orig = btn.innerHTML;
+        btn.textContent = `コピー済`;
+        setTimeout(function () {
+          btn.innerHTML = orig;
+          refreshIcons();
+        }, 1500);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(function () {
+          fallbackCopyText(text, showCopied);
+        });
+      } else {
+        fallbackCopyText(text, showCopied);
+      }
+    }
+
+    function fallbackCopyText(text, done) {
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.style.position = `fixed`;
+      ta.style.opacity = `0`;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand(`copy`);
+        if (typeof done === `function`) done();
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
     function updateReservationStatus(resId, newStatus) {
       const item = appState.reservations.find(function (r) { return r.id === resId; });
       if (!item) return;
@@ -2493,16 +3880,22 @@
     }
 
     function handleDeleteReservation(btn, resId) {
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.className = `btn btn-danger-armed btn-sm`;
-        btn.textContent = `確定`;
-        return;
-      }
-      appState.reservations = appState.reservations.filter(function (r) { return r.id !== resId; });
-      renderReservations();
-      refreshIcons();
-      persistState();
+      const target = appState.reservations.find(function (r) { return r.id === resId; });
+      const label = target ? target.title : `この予約項目`;
+      openConfirmModal({
+        title: `予約項目の削除`,
+        message: `予約項目「${label}」を削除しますか？`,
+        confirmLabel: `はい（削除する）`,
+        icon: `trash-2`,
+        onConfirm: function () {
+          appState.reservations = appState.reservations.filter(function (r) { return r.id !== resId; });
+          const editIdEl = document.getElementById(`res-edit-id`);
+          if (editIdEl && editIdEl.value === resId) closeResForm();
+          renderReservations();
+          refreshIcons();
+          persistState();
+        }
+      });
     }
 
     /* --- Packing Checklist Handlers --- */
@@ -2611,16 +4004,22 @@
     }
 
     function handleDeletePackItem(btn, packId) {
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.className = `btn btn-danger-armed btn-sm`;
-        btn.textContent = `確定`;
-        return;
-      }
-      appState.packing = appState.packing.filter(function (p) { return p.id !== packId; });
-      renderPackingList();
-      refreshIcons();
-      persistState();
+      const target = appState.packing.find(function (p) { return p.id === packId; });
+      const label = target ? target.name : `この持ち物`;
+      openConfirmModal({
+        title: `持ち物の削除`,
+        message: `持ち物「${label}」を削除しますか？`,
+        confirmLabel: `はい（削除する）`,
+        icon: `trash-2`,
+        onConfirm: function () {
+          appState.packing = appState.packing.filter(function (p) { return p.id !== packId; });
+          const editIdEl = document.getElementById(`pack-edit-id`);
+          if (editIdEl && editIdEl.value === packId) closePackForm();
+          renderPackingList();
+          refreshIcons();
+          persistState();
+        }
+      });
     }
 
     function setPackFilter(filterKey) {
@@ -2630,23 +4029,148 @@
       persistState();
     }
 
-    /* --- Export & Reset --- */
+    function setPackCategoryFilter(catKey) {
+      appState.packCategoryFilter = catKey || `all`;
+      renderPackingList();
+      refreshIcons();
+      persistState();
+    }
+
+    function togglePackTemplateDrawer() {
+      const drawer = document.getElementById(`pack-template-drawer`);
+      const msgEl = document.getElementById(`pack-template-msg`);
+      if (msgEl) msgEl.classList.add(`is-hidden`);
+      if (drawer) drawer.classList.toggle(`is-hidden`);
+    }
+
+    function addPackTemplate(templateKey) {
+      const preset = PACK_TEMPLATES[templateKey];
+      const msgEl = document.getElementById(`pack-template-msg`);
+      if (!preset) return;
+      const existingNames = new Set((appState.packing || []).map(function (p) {
+        return String(p.name || ``).trim().toLowerCase();
+      }));
+
+      let added = 0;
+      for (let i = preset.length - 1; i >= 0; i--) {
+        const tpl = preset[i];
+        const key = tpl.name.trim().toLowerCase();
+        if (!existingNames.has(key)) {
+          appState.packing.unshift({
+            id: genId(`pack`),
+            name: tpl.name,
+            category: tpl.category,
+            procurementDate: ``,
+            memo: tpl.memo,
+            checked: false
+          });
+          existingNames.add(key);
+          added++;
+        }
+      }
+
+      if (msgEl) {
+        msgEl.textContent = added > 0
+          ? `${added} 件の定番アイテムを追加しました。`
+          : `このセットのアイテムはすべて登録済みです。`;
+        msgEl.classList.remove(`is-hidden`);
+      }
+      if (added > 0) {
+        renderPackingList();
+        refreshIcons();
+        persistState();
+      }
+    }
+
+    /* --- JSON Backup Export / Import, Text Export & Reset --- */
+    function exportBackupJson() {
+      const payload = {
+        format: `trip_planner_backup`,
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        data: appState
+      };
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, `0`);
+      const d = String(now.getDate()).padStart(2, `0`);
+      triggerBrowserDownload(
+        JSON.stringify(payload, null, 2),
+        `trip_planner_backup_${y}${m}${d}.json`,
+        `application/json;charset=utf-8`
+      );
+      setSaveStatus(`JSON書出済`, false);
+    }
+
+    function triggerImportBackupJson() {
+      const input = document.getElementById(`json-import-input`);
+      if (input) {
+        input.value = ``;
+        input.click();
+      }
+    }
+
+    function handleImportBackupFile(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          const parsed = JSON.parse(String(reader.result || ``));
+          const candidate = (parsed && parsed.format === `trip_planner_backup` && parsed.data) ? parsed.data : parsed;
+          if (!candidate || !Array.isArray(candidate.plans) || candidate.plans.length === 0) {
+            setSaveStatus(`JSON形式エラー`, true);
+            return;
+          }
+          const normalized = normalizeState(candidate);
+          const pCount = normalized.plans.length;
+          const rCount = normalized.reservations.length;
+          const packCount = normalized.packing.length;
+          openConfirmModal({
+            title: `バックアップJSONの読み込み`,
+            message: `「${file.name}」を読み込みますか？\n現在のデータは上書きされます。\n読込内容：プラン ${pCount}件 / 予約 ${rCount}件 / 持ち物 ${packCount}件`,
+            confirmLabel: `はい（読み込む）`,
+            icon: `upload`,
+            onConfirm: function () {
+              appState = normalized;
+              activeEditor = null;
+              editingDayTitle = null;
+              activePlanDrawer = `none`;
+              togglePlanDrawer(`none`);
+              closeResForm();
+              closePackForm();
+              renderAll();
+              persistState();
+              setSaveStatus(`JSON読込完了`, false);
+            }
+          });
+        } catch (err) {
+          setSaveStatus(`JSON読込失敗`, true);
+        }
+      };
+      reader.readAsText(file, `UTF-8`);
+      input.value = ``;
+    }
+
     function exportPlanText() {
       const plan = getActivePlan();
       if (!plan) return;
       const totals = computePlanTotals(plan);
+      const days = getDayMetaList();
       const lines = [
         `# 旅行行程プラン - ${plan.name}`,
         `合計: ${formatYen(totals.total)} (交通費: ${formatYen(totals.transit)} / 宿泊費: ${formatYen(totals.lodging)} / 食費等: ${formatYen(totals.food + totals.other)})`,
         ``
       ];
-      for (let d = 0; d < DAY_META.length; d++) {
-        const meta = DAY_META[d];
+      for (let d = 0; d < days.length; d++) {
+        const meta = days[d];
         lines.push(`## Day ${meta.day} (${meta.date}) ${meta.title}`);
         const dayItems = plan.items.filter(function (it) { return Number(it.day) === meta.day; });
         for (let i = 0; i < dayItems.length; i++) {
           const it = dayItems[i];
-          lines.push(`- ${it.depTime} -> ${it.arrTime} | ${it.from} -> ${it.to} | ${it.detail} | ${formatYen(it.cost)} (${it.memo})`);
+          const dur = computeSegmentDuration(it);
+          const durText = dur ? ` [${dur.text}]` : ``;
+          lines.push(`- ${it.depTime} -> ${it.arrTime}${durText} | ${it.from}${it.to ? ` -> ` + it.to : ``} | ${it.detail} | ${formatYen(it.cost)}${it.memo ? ` (${it.memo})` : ``}`);
         }
         lines.push(``);
       }
@@ -2663,20 +4187,25 @@
     }
 
     function handleResetAll(btn) {
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.className = `btn btn-danger-armed btn-sm`;
-        btn.textContent = `もう一度クリックで初期化`;
-        return;
-      }
-      btn.dataset.armed = `false`;
-      btn.className = `btn btn-ghost btn-sm`;
-      btn.innerHTML = `<i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i> 初期状態に戻す`;
-      appState = buildDefaultData();
-      activeEditor = null;
-      activePlanDrawer = `none`;
-      renderAll();
-      persistState();
+      openConfirmModal({
+        title: `初期状態に戻す`,
+        message: `すべてのプラン・予定・予約・持ち物・全体メモを削除し、空の初期状態に戻しますか？\nこの操作は取り消せません。`,
+        confirmLabel: `はい（初期化する）`,
+        icon: `rotate-ccw`,
+        onConfirm: function () {
+          appState = buildDefaultData();
+          activeEditor = null;
+          editingDayTitle = null;
+          activePlanDrawer = `none`;
+          togglePlanDrawer(`none`);
+          closeResForm();
+          closePackForm();
+          const tplDrawer = document.getElementById(`pack-template-drawer`);
+          if (tplDrawer) tplDrawer.classList.add(`is-hidden`);
+          renderAll();
+          persistState();
+        }
+      });
     }
 
     /* --- Initialization --- */
@@ -2686,10 +4215,7 @@
         if (raw) {
           const saved = JSON.parse(raw);
           if (saved && Array.isArray(saved.plans) && saved.plans.length > 0) {
-            appState = Object.assign(buildDefaultData(), saved);
-            if (!VALID_VIEWS.includes(appState.activeView)) {
-              appState.activeView = `itinerary`;
-            }
+            appState = normalizeState(saved);
             setSaveStatus(`保存データ読込済`, false);
           }
         }
